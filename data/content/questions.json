@@ -1,0 +1,1684 @@
+{
+  "questions": [
+    {
+      "id": "q-m1-01",
+      "module_id": "m1",
+      "category": "pemahaman konsep",
+      "difficulty": "beginner",
+      "type": "multiple_choice",
+      "question": "Modul 1 - Pengenalan Web Development: Apa tujuan utama dari pengenalan web development?",
+      "code": "",
+      "options": [
+        "Memahami dan menerapkan pengenalan web development",
+        "Menghapus semua file proyek",
+        "Menghindari praktik kode",
+        "Menonaktifkan browser"
+      ],
+      "answer": "Memahami dan menerapkan pengenalan web development",
+      "explanation": "Modul ini berfokus pada Fondasi cara kerja web, browser, client-server, dan struktur proyek.",
+      "points": 10
+    },
+    {
+      "id": "q-m1-02",
+      "module_id": "m1",
+      "category": "membaca kode",
+      "difficulty": "intermediate",
+      "type": "true_false",
+      "question": "Modul 1 - Pengenalan Web Development: Pengenalan Web Development harus dipraktikkan dengan contoh kode yang dapat dijalankan.",
+      "code": "",
+      "options": [
+        "Benar",
+        "Salah"
+      ],
+      "answer": "Benar",
+      "explanation": "Praktik langsung membantu siswa memahami konsep dan error.",
+      "points": 10
+    },
+    {
+      "id": "q-m1-03",
+      "module_id": "m1",
+      "category": "prediksi output",
+      "difficulty": "intermediate",
+      "type": "prediction",
+      "question": "Modul 1 - Pengenalan Web Development: Apa hasil dari kode sederhana ini?",
+      "code": "let a=2; let b=3; console.log(a+b);",
+      "options": [],
+      "answer": "5",
+      "explanation": "2 + 3 menghasilkan 5.",
+      "points": 10
+    },
+    {
+      "id": "q-m1-04",
+      "module_id": "m1",
+      "category": "debugging",
+      "difficulty": "advanced",
+      "type": "debugging",
+      "question": "Modul 1 - Pengenalan Web Development: Perbaiki kode berikut agar tidak error.",
+      "code": "<p>Halo</h1>",
+      "options": [],
+      "answer": "<p>Halo</p>",
+      "explanation": "Tag pembuka dan penutup harus sesuai.",
+      "points": 10
+    },
+    {
+      "id": "q-m1-05",
+      "module_id": "m1",
+      "category": "melengkapi kode",
+      "difficulty": "beginner",
+      "type": "multiple_choice",
+      "question": "Modul 1 - Pengenalan Web Development: Apa tujuan utama dari pengenalan web development?",
+      "code": "",
+      "options": [
+        "Memahami dan menerapkan pengenalan web development",
+        "Menghapus semua file proyek",
+        "Menghindari praktik kode",
+        "Menonaktifkan browser"
+      ],
+      "answer": "Memahami dan menerapkan pengenalan web development",
+      "explanation": "Modul ini berfokus pada Fondasi cara kerja web, browser, client-server, dan struktur proyek.",
+      "points": 10
+    },
+    {
+      "id": "q-m1-06",
+      "module_id": "m1",
+      "category": "membuat program",
+      "difficulty": "intermediate",
+      "type": "true_false",
+      "question": "Modul 1 - Pengenalan Web Development: Pengenalan Web Development harus dipraktikkan dengan contoh kode yang dapat dijalankan.",
+      "code": "",
+      "options": [
+        "Benar",
+        "Salah"
+      ],
+      "answer": "Benar",
+      "explanation": "Praktik langsung membantu siswa memahami konsep dan error.",
+      "points": 10
+    },
+    {
+      "id": "q-m1-07",
+      "module_id": "m1",
+      "category": "memodifikasi program",
+      "difficulty": "intermediate",
+      "type": "prediction",
+      "question": "Modul 1 - Pengenalan Web Development: Apa hasil dari kode sederhana ini?",
+      "code": "let a=2; let b=3; console.log(a+b);",
+      "options": [],
+      "answer": "5",
+      "explanation": "2 + 3 menghasilkan 5.",
+      "points": 10
+    },
+    {
+      "id": "q-m1-08",
+      "module_id": "m1",
+      "category": "pemahaman konsep",
+      "difficulty": "advanced",
+      "type": "debugging",
+      "question": "Modul 1 - Pengenalan Web Development: Perbaiki kode berikut agar tidak error.",
+      "code": "<p>Halo</h1>",
+      "options": [],
+      "answer": "<p>Halo</p>",
+      "explanation": "Tag pembuka dan penutup harus sesuai.",
+      "points": 10
+    },
+    {
+      "id": "q-m2-01",
+      "module_id": "m2",
+      "category": "pemahaman konsep",
+      "difficulty": "beginner",
+      "type": "multiple_choice",
+      "question": "Modul 2 - HTML Fundamental: Apa tujuan utama dari html fundamental?",
+      "code": "",
+      "options": [
+        "Memahami dan menerapkan html fundamental",
+        "Menghapus semua file proyek",
+        "Menghindari praktik kode",
+        "Menonaktifkan browser"
+      ],
+      "answer": "Memahami dan menerapkan html fundamental",
+      "explanation": "Modul ini berfokus pada Membangun struktur konten web dengan HTML semantik.",
+      "points": 10
+    },
+    {
+      "id": "q-m2-02",
+      "module_id": "m2",
+      "category": "membaca kode",
+      "difficulty": "intermediate",
+      "type": "true_false",
+      "question": "Modul 2 - HTML Fundamental: HTML Fundamental harus dipraktikkan dengan contoh kode yang dapat dijalankan.",
+      "code": "",
+      "options": [
+        "Benar",
+        "Salah"
+      ],
+      "answer": "Benar",
+      "explanation": "Praktik langsung membantu siswa memahami konsep dan error.",
+      "points": 10
+    },
+    {
+      "id": "q-m2-03",
+      "module_id": "m2",
+      "category": "prediksi output",
+      "difficulty": "intermediate",
+      "type": "prediction",
+      "question": "Modul 2 - HTML Fundamental: Apa hasil dari kode sederhana ini?",
+      "code": "let a=2; let b=3; console.log(a+b);",
+      "options": [],
+      "answer": "5",
+      "explanation": "2 + 3 menghasilkan 5.",
+      "points": 10
+    },
+    {
+      "id": "q-m2-04",
+      "module_id": "m2",
+      "category": "debugging",
+      "difficulty": "advanced",
+      "type": "debugging",
+      "question": "Modul 2 - HTML Fundamental: Perbaiki kode berikut agar tidak error.",
+      "code": "<p>Halo</h1>",
+      "options": [],
+      "answer": "<p>Halo</p>",
+      "explanation": "Tag pembuka dan penutup harus sesuai.",
+      "points": 10
+    },
+    {
+      "id": "q-m2-05",
+      "module_id": "m2",
+      "category": "melengkapi kode",
+      "difficulty": "beginner",
+      "type": "multiple_choice",
+      "question": "Modul 2 - HTML Fundamental: Apa tujuan utama dari html fundamental?",
+      "code": "",
+      "options": [
+        "Memahami dan menerapkan html fundamental",
+        "Menghapus semua file proyek",
+        "Menghindari praktik kode",
+        "Menonaktifkan browser"
+      ],
+      "answer": "Memahami dan menerapkan html fundamental",
+      "explanation": "Modul ini berfokus pada Membangun struktur konten web dengan HTML semantik.",
+      "points": 10
+    },
+    {
+      "id": "q-m2-06",
+      "module_id": "m2",
+      "category": "membuat program",
+      "difficulty": "intermediate",
+      "type": "true_false",
+      "question": "Modul 2 - HTML Fundamental: HTML Fundamental harus dipraktikkan dengan contoh kode yang dapat dijalankan.",
+      "code": "",
+      "options": [
+        "Benar",
+        "Salah"
+      ],
+      "answer": "Benar",
+      "explanation": "Praktik langsung membantu siswa memahami konsep dan error.",
+      "points": 10
+    },
+    {
+      "id": "q-m2-07",
+      "module_id": "m2",
+      "category": "memodifikasi program",
+      "difficulty": "intermediate",
+      "type": "prediction",
+      "question": "Modul 2 - HTML Fundamental: Apa hasil dari kode sederhana ini?",
+      "code": "let a=2; let b=3; console.log(a+b);",
+      "options": [],
+      "answer": "5",
+      "explanation": "2 + 3 menghasilkan 5.",
+      "points": 10
+    },
+    {
+      "id": "q-m2-08",
+      "module_id": "m2",
+      "category": "pemahaman konsep",
+      "difficulty": "advanced",
+      "type": "debugging",
+      "question": "Modul 2 - HTML Fundamental: Perbaiki kode berikut agar tidak error.",
+      "code": "<p>Halo</h1>",
+      "options": [],
+      "answer": "<p>Halo</p>",
+      "explanation": "Tag pembuka dan penutup harus sesuai.",
+      "points": 10
+    },
+    {
+      "id": "q-m3-01",
+      "module_id": "m3",
+      "category": "pemahaman konsep",
+      "difficulty": "beginner",
+      "type": "multiple_choice",
+      "question": "Modul 3 - CSS Fundamental: Apa tujuan utama dari css fundamental?",
+      "code": "",
+      "options": [
+        "Memahami dan menerapkan css fundamental",
+        "Menghapus semua file proyek",
+        "Menghindari praktik kode",
+        "Menonaktifkan browser"
+      ],
+      "answer": "Memahami dan menerapkan css fundamental",
+      "explanation": "Modul ini berfokus pada Mengatur tampilan, layout, dan responsivitas dengan CSS.",
+      "points": 10
+    },
+    {
+      "id": "q-m3-02",
+      "module_id": "m3",
+      "category": "membaca kode",
+      "difficulty": "intermediate",
+      "type": "true_false",
+      "question": "Modul 3 - CSS Fundamental: CSS Fundamental harus dipraktikkan dengan contoh kode yang dapat dijalankan.",
+      "code": "",
+      "options": [
+        "Benar",
+        "Salah"
+      ],
+      "answer": "Benar",
+      "explanation": "Praktik langsung membantu siswa memahami konsep dan error.",
+      "points": 10
+    },
+    {
+      "id": "q-m3-03",
+      "module_id": "m3",
+      "category": "prediksi output",
+      "difficulty": "intermediate",
+      "type": "prediction",
+      "question": "Modul 3 - CSS Fundamental: Apa hasil dari kode sederhana ini?",
+      "code": "let a=2; let b=3; console.log(a+b);",
+      "options": [],
+      "answer": "5",
+      "explanation": "2 + 3 menghasilkan 5.",
+      "points": 10
+    },
+    {
+      "id": "q-m3-04",
+      "module_id": "m3",
+      "category": "debugging",
+      "difficulty": "advanced",
+      "type": "debugging",
+      "question": "Modul 3 - CSS Fundamental: Perbaiki kode berikut agar tidak error.",
+      "code": "<p>Halo</h1>",
+      "options": [],
+      "answer": "<p>Halo</p>",
+      "explanation": "Tag pembuka dan penutup harus sesuai.",
+      "points": 10
+    },
+    {
+      "id": "q-m3-05",
+      "module_id": "m3",
+      "category": "melengkapi kode",
+      "difficulty": "beginner",
+      "type": "multiple_choice",
+      "question": "Modul 3 - CSS Fundamental: Apa tujuan utama dari css fundamental?",
+      "code": "",
+      "options": [
+        "Memahami dan menerapkan css fundamental",
+        "Menghapus semua file proyek",
+        "Menghindari praktik kode",
+        "Menonaktifkan browser"
+      ],
+      "answer": "Memahami dan menerapkan css fundamental",
+      "explanation": "Modul ini berfokus pada Mengatur tampilan, layout, dan responsivitas dengan CSS.",
+      "points": 10
+    },
+    {
+      "id": "q-m3-06",
+      "module_id": "m3",
+      "category": "membuat program",
+      "difficulty": "intermediate",
+      "type": "true_false",
+      "question": "Modul 3 - CSS Fundamental: CSS Fundamental harus dipraktikkan dengan contoh kode yang dapat dijalankan.",
+      "code": "",
+      "options": [
+        "Benar",
+        "Salah"
+      ],
+      "answer": "Benar",
+      "explanation": "Praktik langsung membantu siswa memahami konsep dan error.",
+      "points": 10
+    },
+    {
+      "id": "q-m3-07",
+      "module_id": "m3",
+      "category": "memodifikasi program",
+      "difficulty": "intermediate",
+      "type": "prediction",
+      "question": "Modul 3 - CSS Fundamental: Apa hasil dari kode sederhana ini?",
+      "code": "let a=2; let b=3; console.log(a+b);",
+      "options": [],
+      "answer": "5",
+      "explanation": "2 + 3 menghasilkan 5.",
+      "points": 10
+    },
+    {
+      "id": "q-m3-08",
+      "module_id": "m3",
+      "category": "pemahaman konsep",
+      "difficulty": "advanced",
+      "type": "debugging",
+      "question": "Modul 3 - CSS Fundamental: Perbaiki kode berikut agar tidak error.",
+      "code": "<p>Halo</h1>",
+      "options": [],
+      "answer": "<p>Halo</p>",
+      "explanation": "Tag pembuka dan penutup harus sesuai.",
+      "points": 10
+    },
+    {
+      "id": "q-m4-01",
+      "module_id": "m4",
+      "category": "pemahaman konsep",
+      "difficulty": "beginner",
+      "type": "multiple_choice",
+      "question": "Modul 4 - JavaScript Fundamental: Apa tujuan utama dari javascript fundamental?",
+      "code": "",
+      "options": [
+        "Memahami dan menerapkan javascript fundamental",
+        "Menghapus semua file proyek",
+        "Menghindari praktik kode",
+        "Menonaktifkan browser"
+      ],
+      "answer": "Memahami dan menerapkan javascript fundamental",
+      "explanation": "Modul ini berfokus pada Logika pemrograman JavaScript untuk interaktivitas web.",
+      "points": 10
+    },
+    {
+      "id": "q-m4-02",
+      "module_id": "m4",
+      "category": "membaca kode",
+      "difficulty": "intermediate",
+      "type": "true_false",
+      "question": "Modul 4 - JavaScript Fundamental: JavaScript Fundamental harus dipraktikkan dengan contoh kode yang dapat dijalankan.",
+      "code": "",
+      "options": [
+        "Benar",
+        "Salah"
+      ],
+      "answer": "Benar",
+      "explanation": "Praktik langsung membantu siswa memahami konsep dan error.",
+      "points": 10
+    },
+    {
+      "id": "q-m4-03",
+      "module_id": "m4",
+      "category": "prediksi output",
+      "difficulty": "intermediate",
+      "type": "prediction",
+      "question": "Modul 4 - JavaScript Fundamental: Apa hasil dari kode sederhana ini?",
+      "code": "let a=2; let b=3; console.log(a+b);",
+      "options": [],
+      "answer": "5",
+      "explanation": "2 + 3 menghasilkan 5.",
+      "points": 10
+    },
+    {
+      "id": "q-m4-04",
+      "module_id": "m4",
+      "category": "debugging",
+      "difficulty": "advanced",
+      "type": "debugging",
+      "question": "Modul 4 - JavaScript Fundamental: Perbaiki kode berikut agar tidak error.",
+      "code": "<p>Halo</h1>",
+      "options": [],
+      "answer": "<p>Halo</p>",
+      "explanation": "Tag pembuka dan penutup harus sesuai.",
+      "points": 10
+    },
+    {
+      "id": "q-m4-05",
+      "module_id": "m4",
+      "category": "melengkapi kode",
+      "difficulty": "beginner",
+      "type": "multiple_choice",
+      "question": "Modul 4 - JavaScript Fundamental: Apa tujuan utama dari javascript fundamental?",
+      "code": "",
+      "options": [
+        "Memahami dan menerapkan javascript fundamental",
+        "Menghapus semua file proyek",
+        "Menghindari praktik kode",
+        "Menonaktifkan browser"
+      ],
+      "answer": "Memahami dan menerapkan javascript fundamental",
+      "explanation": "Modul ini berfokus pada Logika pemrograman JavaScript untuk interaktivitas web.",
+      "points": 10
+    },
+    {
+      "id": "q-m4-06",
+      "module_id": "m4",
+      "category": "membuat program",
+      "difficulty": "intermediate",
+      "type": "true_false",
+      "question": "Modul 4 - JavaScript Fundamental: JavaScript Fundamental harus dipraktikkan dengan contoh kode yang dapat dijalankan.",
+      "code": "",
+      "options": [
+        "Benar",
+        "Salah"
+      ],
+      "answer": "Benar",
+      "explanation": "Praktik langsung membantu siswa memahami konsep dan error.",
+      "points": 10
+    },
+    {
+      "id": "q-m4-07",
+      "module_id": "m4",
+      "category": "memodifikasi program",
+      "difficulty": "intermediate",
+      "type": "prediction",
+      "question": "Modul 4 - JavaScript Fundamental: Apa hasil dari kode sederhana ini?",
+      "code": "let a=2; let b=3; console.log(a+b);",
+      "options": [],
+      "answer": "5",
+      "explanation": "2 + 3 menghasilkan 5.",
+      "points": 10
+    },
+    {
+      "id": "q-m4-08",
+      "module_id": "m4",
+      "category": "pemahaman konsep",
+      "difficulty": "advanced",
+      "type": "debugging",
+      "question": "Modul 4 - JavaScript Fundamental: Perbaiki kode berikut agar tidak error.",
+      "code": "<p>Halo</h1>",
+      "options": [],
+      "answer": "<p>Halo</p>",
+      "explanation": "Tag pembuka dan penutup harus sesuai.",
+      "points": 10
+    },
+    {
+      "id": "q-m5-01",
+      "module_id": "m5",
+      "category": "pemahaman konsep",
+      "difficulty": "beginner",
+      "type": "multiple_choice",
+      "question": "Modul 5 - DOM dan Interaktivitas: Apa tujuan utama dari dom dan interaktivitas?",
+      "code": "",
+      "options": [
+        "Memahami dan menerapkan dom dan interaktivitas",
+        "Menghapus semua file proyek",
+        "Menghindari praktik kode",
+        "Menonaktifkan browser"
+      ],
+      "answer": "Memahami dan menerapkan dom dan interaktivitas",
+      "explanation": "Modul ini berfokus pada Manipulasi DOM, event, form, dan penyimpanan lokal.",
+      "points": 10
+    },
+    {
+      "id": "q-m5-02",
+      "module_id": "m5",
+      "category": "membaca kode",
+      "difficulty": "intermediate",
+      "type": "true_false",
+      "question": "Modul 5 - DOM dan Interaktivitas: DOM dan Interaktivitas harus dipraktikkan dengan contoh kode yang dapat dijalankan.",
+      "code": "",
+      "options": [
+        "Benar",
+        "Salah"
+      ],
+      "answer": "Benar",
+      "explanation": "Praktik langsung membantu siswa memahami konsep dan error.",
+      "points": 10
+    },
+    {
+      "id": "q-m5-03",
+      "module_id": "m5",
+      "category": "prediksi output",
+      "difficulty": "intermediate",
+      "type": "prediction",
+      "question": "Modul 5 - DOM dan Interaktivitas: Apa hasil dari kode sederhana ini?",
+      "code": "let a=2; let b=3; console.log(a+b);",
+      "options": [],
+      "answer": "5",
+      "explanation": "2 + 3 menghasilkan 5.",
+      "points": 10
+    },
+    {
+      "id": "q-m5-04",
+      "module_id": "m5",
+      "category": "debugging",
+      "difficulty": "advanced",
+      "type": "debugging",
+      "question": "Modul 5 - DOM dan Interaktivitas: Perbaiki kode berikut agar tidak error.",
+      "code": "<p>Halo</h1>",
+      "options": [],
+      "answer": "<p>Halo</p>",
+      "explanation": "Tag pembuka dan penutup harus sesuai.",
+      "points": 10
+    },
+    {
+      "id": "q-m5-05",
+      "module_id": "m5",
+      "category": "melengkapi kode",
+      "difficulty": "beginner",
+      "type": "multiple_choice",
+      "question": "Modul 5 - DOM dan Interaktivitas: Apa tujuan utama dari dom dan interaktivitas?",
+      "code": "",
+      "options": [
+        "Memahami dan menerapkan dom dan interaktivitas",
+        "Menghapus semua file proyek",
+        "Menghindari praktik kode",
+        "Menonaktifkan browser"
+      ],
+      "answer": "Memahami dan menerapkan dom dan interaktivitas",
+      "explanation": "Modul ini berfokus pada Manipulasi DOM, event, form, dan penyimpanan lokal.",
+      "points": 10
+    },
+    {
+      "id": "q-m5-06",
+      "module_id": "m5",
+      "category": "membuat program",
+      "difficulty": "intermediate",
+      "type": "true_false",
+      "question": "Modul 5 - DOM dan Interaktivitas: DOM dan Interaktivitas harus dipraktikkan dengan contoh kode yang dapat dijalankan.",
+      "code": "",
+      "options": [
+        "Benar",
+        "Salah"
+      ],
+      "answer": "Benar",
+      "explanation": "Praktik langsung membantu siswa memahami konsep dan error.",
+      "points": 10
+    },
+    {
+      "id": "q-m5-07",
+      "module_id": "m5",
+      "category": "memodifikasi program",
+      "difficulty": "intermediate",
+      "type": "prediction",
+      "question": "Modul 5 - DOM dan Interaktivitas: Apa hasil dari kode sederhana ini?",
+      "code": "let a=2; let b=3; console.log(a+b);",
+      "options": [],
+      "answer": "5",
+      "explanation": "2 + 3 menghasilkan 5.",
+      "points": 10
+    },
+    {
+      "id": "q-m5-08",
+      "module_id": "m5",
+      "category": "pemahaman konsep",
+      "difficulty": "advanced",
+      "type": "debugging",
+      "question": "Modul 5 - DOM dan Interaktivitas: Perbaiki kode berikut agar tidak error.",
+      "code": "<p>Halo</h1>",
+      "options": [],
+      "answer": "<p>Halo</p>",
+      "explanation": "Tag pembuka dan penutup harus sesuai.",
+      "points": 10
+    },
+    {
+      "id": "q-m6-01",
+      "module_id": "m6",
+      "category": "pemahaman konsep",
+      "difficulty": "beginner",
+      "type": "multiple_choice",
+      "question": "Modul 6 - Frontend Project: Apa tujuan utama dari frontend project?",
+      "code": "",
+      "options": [
+        "Memahami dan menerapkan frontend project",
+        "Menghapus semua file proyek",
+        "Menghindari praktik kode",
+        "Menonaktifkan browser"
+      ],
+      "answer": "Memahami dan menerapkan frontend project",
+      "explanation": "Modul ini berfokus pada Membangun aplikasi frontend terstruktur dengan praktik profesional.",
+      "points": 10
+    },
+    {
+      "id": "q-m6-02",
+      "module_id": "m6",
+      "category": "membaca kode",
+      "difficulty": "intermediate",
+      "type": "true_false",
+      "question": "Modul 6 - Frontend Project: Frontend Project harus dipraktikkan dengan contoh kode yang dapat dijalankan.",
+      "code": "",
+      "options": [
+        "Benar",
+        "Salah"
+      ],
+      "answer": "Benar",
+      "explanation": "Praktik langsung membantu siswa memahami konsep dan error.",
+      "points": 10
+    },
+    {
+      "id": "q-m6-03",
+      "module_id": "m6",
+      "category": "prediksi output",
+      "difficulty": "intermediate",
+      "type": "prediction",
+      "question": "Modul 6 - Frontend Project: Apa hasil dari kode sederhana ini?",
+      "code": "let a=2; let b=3; console.log(a+b);",
+      "options": [],
+      "answer": "5",
+      "explanation": "2 + 3 menghasilkan 5.",
+      "points": 10
+    },
+    {
+      "id": "q-m6-04",
+      "module_id": "m6",
+      "category": "debugging",
+      "difficulty": "advanced",
+      "type": "debugging",
+      "question": "Modul 6 - Frontend Project: Perbaiki kode berikut agar tidak error.",
+      "code": "<p>Halo</h1>",
+      "options": [],
+      "answer": "<p>Halo</p>",
+      "explanation": "Tag pembuka dan penutup harus sesuai.",
+      "points": 10
+    },
+    {
+      "id": "q-m6-05",
+      "module_id": "m6",
+      "category": "melengkapi kode",
+      "difficulty": "beginner",
+      "type": "multiple_choice",
+      "question": "Modul 6 - Frontend Project: Apa tujuan utama dari frontend project?",
+      "code": "",
+      "options": [
+        "Memahami dan menerapkan frontend project",
+        "Menghapus semua file proyek",
+        "Menghindari praktik kode",
+        "Menonaktifkan browser"
+      ],
+      "answer": "Memahami dan menerapkan frontend project",
+      "explanation": "Modul ini berfokus pada Membangun aplikasi frontend terstruktur dengan praktik profesional.",
+      "points": 10
+    },
+    {
+      "id": "q-m6-06",
+      "module_id": "m6",
+      "category": "membuat program",
+      "difficulty": "intermediate",
+      "type": "true_false",
+      "question": "Modul 6 - Frontend Project: Frontend Project harus dipraktikkan dengan contoh kode yang dapat dijalankan.",
+      "code": "",
+      "options": [
+        "Benar",
+        "Salah"
+      ],
+      "answer": "Benar",
+      "explanation": "Praktik langsung membantu siswa memahami konsep dan error.",
+      "points": 10
+    },
+    {
+      "id": "q-m6-07",
+      "module_id": "m6",
+      "category": "memodifikasi program",
+      "difficulty": "intermediate",
+      "type": "prediction",
+      "question": "Modul 6 - Frontend Project: Apa hasil dari kode sederhana ini?",
+      "code": "let a=2; let b=3; console.log(a+b);",
+      "options": [],
+      "answer": "5",
+      "explanation": "2 + 3 menghasilkan 5.",
+      "points": 10
+    },
+    {
+      "id": "q-m6-08",
+      "module_id": "m6",
+      "category": "pemahaman konsep",
+      "difficulty": "advanced",
+      "type": "debugging",
+      "question": "Modul 6 - Frontend Project: Perbaiki kode berikut agar tidak error.",
+      "code": "<p>Halo</h1>",
+      "options": [],
+      "answer": "<p>Halo</p>",
+      "explanation": "Tag pembuka dan penutup harus sesuai.",
+      "points": 10
+    },
+    {
+      "id": "q-m7-01",
+      "module_id": "m7",
+      "category": "pemahaman konsep",
+      "difficulty": "beginner",
+      "type": "multiple_choice",
+      "question": "Modul 7 - Evaluasi Semester 1: Apa tujuan utama dari evaluasi semester 1?",
+      "code": "",
+      "options": [
+        "Memahami dan menerapkan evaluasi semester 1",
+        "Menghapus semua file proyek",
+        "Menghindari praktik kode",
+        "Menonaktifkan browser"
+      ],
+      "answer": "Memahami dan menerapkan evaluasi semester 1",
+      "explanation": "Modul ini berfokus pada Review, ujian, praktik, dan refleksi semester 1.",
+      "points": 10
+    },
+    {
+      "id": "q-m7-02",
+      "module_id": "m7",
+      "category": "membaca kode",
+      "difficulty": "intermediate",
+      "type": "true_false",
+      "question": "Modul 7 - Evaluasi Semester 1: Evaluasi Semester 1 harus dipraktikkan dengan contoh kode yang dapat dijalankan.",
+      "code": "",
+      "options": [
+        "Benar",
+        "Salah"
+      ],
+      "answer": "Benar",
+      "explanation": "Praktik langsung membantu siswa memahami konsep dan error.",
+      "points": 10
+    },
+    {
+      "id": "q-m7-03",
+      "module_id": "m7",
+      "category": "prediksi output",
+      "difficulty": "intermediate",
+      "type": "prediction",
+      "question": "Modul 7 - Evaluasi Semester 1: Apa hasil dari kode sederhana ini?",
+      "code": "let a=2; let b=3; console.log(a+b);",
+      "options": [],
+      "answer": "5",
+      "explanation": "2 + 3 menghasilkan 5.",
+      "points": 10
+    },
+    {
+      "id": "q-m7-04",
+      "module_id": "m7",
+      "category": "debugging",
+      "difficulty": "advanced",
+      "type": "debugging",
+      "question": "Modul 7 - Evaluasi Semester 1: Perbaiki kode berikut agar tidak error.",
+      "code": "<p>Halo</h1>",
+      "options": [],
+      "answer": "<p>Halo</p>",
+      "explanation": "Tag pembuka dan penutup harus sesuai.",
+      "points": 10
+    },
+    {
+      "id": "q-m7-05",
+      "module_id": "m7",
+      "category": "melengkapi kode",
+      "difficulty": "beginner",
+      "type": "multiple_choice",
+      "question": "Modul 7 - Evaluasi Semester 1: Apa tujuan utama dari evaluasi semester 1?",
+      "code": "",
+      "options": [
+        "Memahami dan menerapkan evaluasi semester 1",
+        "Menghapus semua file proyek",
+        "Menghindari praktik kode",
+        "Menonaktifkan browser"
+      ],
+      "answer": "Memahami dan menerapkan evaluasi semester 1",
+      "explanation": "Modul ini berfokus pada Review, ujian, praktik, dan refleksi semester 1.",
+      "points": 10
+    },
+    {
+      "id": "q-m7-06",
+      "module_id": "m7",
+      "category": "membuat program",
+      "difficulty": "intermediate",
+      "type": "true_false",
+      "question": "Modul 7 - Evaluasi Semester 1: Evaluasi Semester 1 harus dipraktikkan dengan contoh kode yang dapat dijalankan.",
+      "code": "",
+      "options": [
+        "Benar",
+        "Salah"
+      ],
+      "answer": "Benar",
+      "explanation": "Praktik langsung membantu siswa memahami konsep dan error.",
+      "points": 10
+    },
+    {
+      "id": "q-m7-07",
+      "module_id": "m7",
+      "category": "memodifikasi program",
+      "difficulty": "intermediate",
+      "type": "prediction",
+      "question": "Modul 7 - Evaluasi Semester 1: Apa hasil dari kode sederhana ini?",
+      "code": "let a=2; let b=3; console.log(a+b);",
+      "options": [],
+      "answer": "5",
+      "explanation": "2 + 3 menghasilkan 5.",
+      "points": 10
+    },
+    {
+      "id": "q-m7-08",
+      "module_id": "m7",
+      "category": "pemahaman konsep",
+      "difficulty": "advanced",
+      "type": "debugging",
+      "question": "Modul 7 - Evaluasi Semester 1: Perbaiki kode berikut agar tidak error.",
+      "code": "<p>Halo</h1>",
+      "options": [],
+      "answer": "<p>Halo</p>",
+      "explanation": "Tag pembuka dan penutup harus sesuai.",
+      "points": 10
+    },
+    {
+      "id": "q-m8-01",
+      "module_id": "m8",
+      "category": "pemahaman konsep",
+      "difficulty": "beginner",
+      "type": "multiple_choice",
+      "question": "Modul 8 - Konsep Backend dan MVC: Apa tujuan utama dari konsep backend dan mvc?",
+      "code": "",
+      "options": [
+        "Memahami dan menerapkan konsep backend dan mvc",
+        "Menghapus semua file proyek",
+        "Menghindari praktik kode",
+        "Menonaktifkan browser"
+      ],
+      "answer": "Memahami dan menerapkan konsep backend dan mvc",
+      "explanation": "Modul ini berfokus pada Memahami backend, HTTP, routing, dan pola MVC.",
+      "points": 10
+    },
+    {
+      "id": "q-m8-02",
+      "module_id": "m8",
+      "category": "membaca kode",
+      "difficulty": "intermediate",
+      "type": "true_false",
+      "question": "Modul 8 - Konsep Backend dan MVC: Konsep Backend dan MVC harus dipraktikkan dengan contoh kode yang dapat dijalankan.",
+      "code": "",
+      "options": [
+        "Benar",
+        "Salah"
+      ],
+      "answer": "Benar",
+      "explanation": "Praktik langsung membantu siswa memahami konsep dan error.",
+      "points": 10
+    },
+    {
+      "id": "q-m8-03",
+      "module_id": "m8",
+      "category": "prediksi output",
+      "difficulty": "intermediate",
+      "type": "prediction",
+      "question": "Modul 8 - Konsep Backend dan MVC: Apa hasil dari kode sederhana ini?",
+      "code": "let a=2; let b=3; console.log(a+b);",
+      "options": [],
+      "answer": "5",
+      "explanation": "2 + 3 menghasilkan 5.",
+      "points": 10
+    },
+    {
+      "id": "q-m8-04",
+      "module_id": "m8",
+      "category": "debugging",
+      "difficulty": "advanced",
+      "type": "debugging",
+      "question": "Modul 8 - Konsep Backend dan MVC: Perbaiki kode berikut agar tidak error.",
+      "code": "<p>Halo</h1>",
+      "options": [],
+      "answer": "<p>Halo</p>",
+      "explanation": "Tag pembuka dan penutup harus sesuai.",
+      "points": 10
+    },
+    {
+      "id": "q-m8-05",
+      "module_id": "m8",
+      "category": "melengkapi kode",
+      "difficulty": "beginner",
+      "type": "multiple_choice",
+      "question": "Modul 8 - Konsep Backend dan MVC: Apa tujuan utama dari konsep backend dan mvc?",
+      "code": "",
+      "options": [
+        "Memahami dan menerapkan konsep backend dan mvc",
+        "Menghapus semua file proyek",
+        "Menghindari praktik kode",
+        "Menonaktifkan browser"
+      ],
+      "answer": "Memahami dan menerapkan konsep backend dan mvc",
+      "explanation": "Modul ini berfokus pada Memahami backend, HTTP, routing, dan pola MVC.",
+      "points": 10
+    },
+    {
+      "id": "q-m8-06",
+      "module_id": "m8",
+      "category": "membuat program",
+      "difficulty": "intermediate",
+      "type": "true_false",
+      "question": "Modul 8 - Konsep Backend dan MVC: Konsep Backend dan MVC harus dipraktikkan dengan contoh kode yang dapat dijalankan.",
+      "code": "",
+      "options": [
+        "Benar",
+        "Salah"
+      ],
+      "answer": "Benar",
+      "explanation": "Praktik langsung membantu siswa memahami konsep dan error.",
+      "points": 10
+    },
+    {
+      "id": "q-m8-07",
+      "module_id": "m8",
+      "category": "memodifikasi program",
+      "difficulty": "intermediate",
+      "type": "prediction",
+      "question": "Modul 8 - Konsep Backend dan MVC: Apa hasil dari kode sederhana ini?",
+      "code": "let a=2; let b=3; console.log(a+b);",
+      "options": [],
+      "answer": "5",
+      "explanation": "2 + 3 menghasilkan 5.",
+      "points": 10
+    },
+    {
+      "id": "q-m8-08",
+      "module_id": "m8",
+      "category": "pemahaman konsep",
+      "difficulty": "advanced",
+      "type": "debugging",
+      "question": "Modul 8 - Konsep Backend dan MVC: Perbaiki kode berikut agar tidak error.",
+      "code": "<p>Halo</h1>",
+      "options": [],
+      "answer": "<p>Halo</p>",
+      "explanation": "Tag pembuka dan penutup harus sesuai.",
+      "points": 10
+    },
+    {
+      "id": "q-m9-01",
+      "module_id": "m9",
+      "category": "pemahaman konsep",
+      "difficulty": "beginner",
+      "type": "multiple_choice",
+      "question": "Modul 9 - PHP Fundamental: Apa tujuan utama dari php fundamental?",
+      "code": "",
+      "options": [
+        "Memahami dan menerapkan php fundamental",
+        "Menghapus semua file proyek",
+        "Menghindari praktik kode",
+        "Menonaktifkan browser"
+      ],
+      "answer": "Memahami dan menerapkan php fundamental",
+      "explanation": "Modul ini berfokus pada Dasar pemrograman PHP untuk aplikasi web dinamis.",
+      "points": 10
+    },
+    {
+      "id": "q-m9-02",
+      "module_id": "m9",
+      "category": "membaca kode",
+      "difficulty": "intermediate",
+      "type": "true_false",
+      "question": "Modul 9 - PHP Fundamental: PHP Fundamental harus dipraktikkan dengan contoh kode yang dapat dijalankan.",
+      "code": "",
+      "options": [
+        "Benar",
+        "Salah"
+      ],
+      "answer": "Benar",
+      "explanation": "Praktik langsung membantu siswa memahami konsep dan error.",
+      "points": 10
+    },
+    {
+      "id": "q-m9-03",
+      "module_id": "m9",
+      "category": "prediksi output",
+      "difficulty": "intermediate",
+      "type": "prediction",
+      "question": "Modul 9 - PHP Fundamental: Apa hasil dari kode sederhana ini?",
+      "code": "let a=2; let b=3; console.log(a+b);",
+      "options": [],
+      "answer": "5",
+      "explanation": "2 + 3 menghasilkan 5.",
+      "points": 10
+    },
+    {
+      "id": "q-m9-04",
+      "module_id": "m9",
+      "category": "debugging",
+      "difficulty": "advanced",
+      "type": "debugging",
+      "question": "Modul 9 - PHP Fundamental: Perbaiki kode berikut agar tidak error.",
+      "code": "<p>Halo</h1>",
+      "options": [],
+      "answer": "<p>Halo</p>",
+      "explanation": "Tag pembuka dan penutup harus sesuai.",
+      "points": 10
+    },
+    {
+      "id": "q-m9-05",
+      "module_id": "m9",
+      "category": "melengkapi kode",
+      "difficulty": "beginner",
+      "type": "multiple_choice",
+      "question": "Modul 9 - PHP Fundamental: Apa tujuan utama dari php fundamental?",
+      "code": "",
+      "options": [
+        "Memahami dan menerapkan php fundamental",
+        "Menghapus semua file proyek",
+        "Menghindari praktik kode",
+        "Menonaktifkan browser"
+      ],
+      "answer": "Memahami dan menerapkan php fundamental",
+      "explanation": "Modul ini berfokus pada Dasar pemrograman PHP untuk aplikasi web dinamis.",
+      "points": 10
+    },
+    {
+      "id": "q-m9-06",
+      "module_id": "m9",
+      "category": "membuat program",
+      "difficulty": "intermediate",
+      "type": "true_false",
+      "question": "Modul 9 - PHP Fundamental: PHP Fundamental harus dipraktikkan dengan contoh kode yang dapat dijalankan.",
+      "code": "",
+      "options": [
+        "Benar",
+        "Salah"
+      ],
+      "answer": "Benar",
+      "explanation": "Praktik langsung membantu siswa memahami konsep dan error.",
+      "points": 10
+    },
+    {
+      "id": "q-m9-07",
+      "module_id": "m9",
+      "category": "memodifikasi program",
+      "difficulty": "intermediate",
+      "type": "prediction",
+      "question": "Modul 9 - PHP Fundamental: Apa hasil dari kode sederhana ini?",
+      "code": "let a=2; let b=3; console.log(a+b);",
+      "options": [],
+      "answer": "5",
+      "explanation": "2 + 3 menghasilkan 5.",
+      "points": 10
+    },
+    {
+      "id": "q-m9-08",
+      "module_id": "m9",
+      "category": "pemahaman konsep",
+      "difficulty": "advanced",
+      "type": "debugging",
+      "question": "Modul 9 - PHP Fundamental: Perbaiki kode berikut agar tidak error.",
+      "code": "<p>Halo</h1>",
+      "options": [],
+      "answer": "<p>Halo</p>",
+      "explanation": "Tag pembuka dan penutup harus sesuai.",
+      "points": 10
+    },
+    {
+      "id": "q-m10-01",
+      "module_id": "m10",
+      "category": "pemahaman konsep",
+      "difficulty": "beginner",
+      "type": "multiple_choice",
+      "question": "Modul 10 - Database dan SQL: Apa tujuan utama dari database dan sql?",
+      "code": "",
+      "options": [
+        "Memahami dan menerapkan database dan sql",
+        "Menghapus semua file proyek",
+        "Menghindari praktik kode",
+        "Menonaktifkan browser"
+      ],
+      "answer": "Memahami dan menerapkan database dan sql",
+      "explanation": "Modul ini berfokus pada Perancangan database dan query SQL dasar hingga relasi.",
+      "points": 10
+    },
+    {
+      "id": "q-m10-02",
+      "module_id": "m10",
+      "category": "membaca kode",
+      "difficulty": "intermediate",
+      "type": "true_false",
+      "question": "Modul 10 - Database dan SQL: Database dan SQL harus dipraktikkan dengan contoh kode yang dapat dijalankan.",
+      "code": "",
+      "options": [
+        "Benar",
+        "Salah"
+      ],
+      "answer": "Benar",
+      "explanation": "Praktik langsung membantu siswa memahami konsep dan error.",
+      "points": 10
+    },
+    {
+      "id": "q-m10-03",
+      "module_id": "m10",
+      "category": "prediksi output",
+      "difficulty": "intermediate",
+      "type": "prediction",
+      "question": "Modul 10 - Database dan SQL: Apa hasil dari kode sederhana ini?",
+      "code": "let a=2; let b=3; console.log(a+b);",
+      "options": [],
+      "answer": "5",
+      "explanation": "2 + 3 menghasilkan 5.",
+      "points": 10
+    },
+    {
+      "id": "q-m10-04",
+      "module_id": "m10",
+      "category": "debugging",
+      "difficulty": "advanced",
+      "type": "debugging",
+      "question": "Modul 10 - Database dan SQL: Perbaiki kode berikut agar tidak error.",
+      "code": "<p>Halo</h1>",
+      "options": [],
+      "answer": "<p>Halo</p>",
+      "explanation": "Tag pembuka dan penutup harus sesuai.",
+      "points": 10
+    },
+    {
+      "id": "q-m10-05",
+      "module_id": "m10",
+      "category": "melengkapi kode",
+      "difficulty": "beginner",
+      "type": "multiple_choice",
+      "question": "Modul 10 - Database dan SQL: Apa tujuan utama dari database dan sql?",
+      "code": "",
+      "options": [
+        "Memahami dan menerapkan database dan sql",
+        "Menghapus semua file proyek",
+        "Menghindari praktik kode",
+        "Menonaktifkan browser"
+      ],
+      "answer": "Memahami dan menerapkan database dan sql",
+      "explanation": "Modul ini berfokus pada Perancangan database dan query SQL dasar hingga relasi.",
+      "points": 10
+    },
+    {
+      "id": "q-m10-06",
+      "module_id": "m10",
+      "category": "membuat program",
+      "difficulty": "intermediate",
+      "type": "true_false",
+      "question": "Modul 10 - Database dan SQL: Database dan SQL harus dipraktikkan dengan contoh kode yang dapat dijalankan.",
+      "code": "",
+      "options": [
+        "Benar",
+        "Salah"
+      ],
+      "answer": "Benar",
+      "explanation": "Praktik langsung membantu siswa memahami konsep dan error.",
+      "points": 10
+    },
+    {
+      "id": "q-m10-07",
+      "module_id": "m10",
+      "category": "memodifikasi program",
+      "difficulty": "intermediate",
+      "type": "prediction",
+      "question": "Modul 10 - Database dan SQL: Apa hasil dari kode sederhana ini?",
+      "code": "let a=2; let b=3; console.log(a+b);",
+      "options": [],
+      "answer": "5",
+      "explanation": "2 + 3 menghasilkan 5.",
+      "points": 10
+    },
+    {
+      "id": "q-m10-08",
+      "module_id": "m10",
+      "category": "pemahaman konsep",
+      "difficulty": "advanced",
+      "type": "debugging",
+      "question": "Modul 10 - Database dan SQL: Perbaiki kode berikut agar tidak error.",
+      "code": "<p>Halo</h1>",
+      "options": [],
+      "answer": "<p>Halo</p>",
+      "explanation": "Tag pembuka dan penutup harus sesuai.",
+      "points": 10
+    },
+    {
+      "id": "q-m11-01",
+      "module_id": "m11",
+      "category": "pemahaman konsep",
+      "difficulty": "beginner",
+      "type": "multiple_choice",
+      "question": "Modul 11 - PHP dan Database: Apa tujuan utama dari php dan database?",
+      "code": "",
+      "options": [
+        "Memahami dan menerapkan php dan database",
+        "Menghapus semua file proyek",
+        "Menghindari praktik kode",
+        "Menonaktifkan browser"
+      ],
+      "answer": "Memahami dan menerapkan php dan database",
+      "explanation": "Modul ini berfokus pada Integrasi PHP dengan database menggunakan PDO dan CRUD aman.",
+      "points": 10
+    },
+    {
+      "id": "q-m11-02",
+      "module_id": "m11",
+      "category": "membaca kode",
+      "difficulty": "intermediate",
+      "type": "true_false",
+      "question": "Modul 11 - PHP dan Database: PHP dan Database harus dipraktikkan dengan contoh kode yang dapat dijalankan.",
+      "code": "",
+      "options": [
+        "Benar",
+        "Salah"
+      ],
+      "answer": "Benar",
+      "explanation": "Praktik langsung membantu siswa memahami konsep dan error.",
+      "points": 10
+    },
+    {
+      "id": "q-m11-03",
+      "module_id": "m11",
+      "category": "prediksi output",
+      "difficulty": "intermediate",
+      "type": "prediction",
+      "question": "Modul 11 - PHP dan Database: Apa hasil dari kode sederhana ini?",
+      "code": "let a=2; let b=3; console.log(a+b);",
+      "options": [],
+      "answer": "5",
+      "explanation": "2 + 3 menghasilkan 5.",
+      "points": 10
+    },
+    {
+      "id": "q-m11-04",
+      "module_id": "m11",
+      "category": "debugging",
+      "difficulty": "advanced",
+      "type": "debugging",
+      "question": "Modul 11 - PHP dan Database: Perbaiki kode berikut agar tidak error.",
+      "code": "<p>Halo</h1>",
+      "options": [],
+      "answer": "<p>Halo</p>",
+      "explanation": "Tag pembuka dan penutup harus sesuai.",
+      "points": 10
+    },
+    {
+      "id": "q-m11-05",
+      "module_id": "m11",
+      "category": "melengkapi kode",
+      "difficulty": "beginner",
+      "type": "multiple_choice",
+      "question": "Modul 11 - PHP dan Database: Apa tujuan utama dari php dan database?",
+      "code": "",
+      "options": [
+        "Memahami dan menerapkan php dan database",
+        "Menghapus semua file proyek",
+        "Menghindari praktik kode",
+        "Menonaktifkan browser"
+      ],
+      "answer": "Memahami dan menerapkan php dan database",
+      "explanation": "Modul ini berfokus pada Integrasi PHP dengan database menggunakan PDO dan CRUD aman.",
+      "points": 10
+    },
+    {
+      "id": "q-m11-06",
+      "module_id": "m11",
+      "category": "membuat program",
+      "difficulty": "intermediate",
+      "type": "true_false",
+      "question": "Modul 11 - PHP dan Database: PHP dan Database harus dipraktikkan dengan contoh kode yang dapat dijalankan.",
+      "code": "",
+      "options": [
+        "Benar",
+        "Salah"
+      ],
+      "answer": "Benar",
+      "explanation": "Praktik langsung membantu siswa memahami konsep dan error.",
+      "points": 10
+    },
+    {
+      "id": "q-m11-07",
+      "module_id": "m11",
+      "category": "memodifikasi program",
+      "difficulty": "intermediate",
+      "type": "prediction",
+      "question": "Modul 11 - PHP dan Database: Apa hasil dari kode sederhana ini?",
+      "code": "let a=2; let b=3; console.log(a+b);",
+      "options": [],
+      "answer": "5",
+      "explanation": "2 + 3 menghasilkan 5.",
+      "points": 10
+    },
+    {
+      "id": "q-m11-08",
+      "module_id": "m11",
+      "category": "pemahaman konsep",
+      "difficulty": "advanced",
+      "type": "debugging",
+      "question": "Modul 11 - PHP dan Database: Perbaiki kode berikut agar tidak error.",
+      "code": "<p>Halo</h1>",
+      "options": [],
+      "answer": "<p>Halo</p>",
+      "explanation": "Tag pembuka dan penutup harus sesuai.",
+      "points": 10
+    },
+    {
+      "id": "q-m12-01",
+      "module_id": "m12",
+      "category": "pemahaman konsep",
+      "difficulty": "beginner",
+      "type": "multiple_choice",
+      "question": "Modul 12 - Implementasi MVC PHP: Apa tujuan utama dari implementasi mvc php?",
+      "code": "",
+      "options": [
+        "Memahami dan menerapkan implementasi mvc php",
+        "Menghapus semua file proyek",
+        "Menghindari praktik kode",
+        "Menonaktifkan browser"
+      ],
+      "answer": "Memahami dan menerapkan implementasi mvc php",
+      "explanation": "Modul ini berfokus pada Membangun aplikasi PHP dengan struktur MVC profesional.",
+      "points": 10
+    },
+    {
+      "id": "q-m12-02",
+      "module_id": "m12",
+      "category": "membaca kode",
+      "difficulty": "intermediate",
+      "type": "true_false",
+      "question": "Modul 12 - Implementasi MVC PHP: Implementasi MVC PHP harus dipraktikkan dengan contoh kode yang dapat dijalankan.",
+      "code": "",
+      "options": [
+        "Benar",
+        "Salah"
+      ],
+      "answer": "Benar",
+      "explanation": "Praktik langsung membantu siswa memahami konsep dan error.",
+      "points": 10
+    },
+    {
+      "id": "q-m12-03",
+      "module_id": "m12",
+      "category": "prediksi output",
+      "difficulty": "intermediate",
+      "type": "prediction",
+      "question": "Modul 12 - Implementasi MVC PHP: Apa hasil dari kode sederhana ini?",
+      "code": "let a=2; let b=3; console.log(a+b);",
+      "options": [],
+      "answer": "5",
+      "explanation": "2 + 3 menghasilkan 5.",
+      "points": 10
+    },
+    {
+      "id": "q-m12-04",
+      "module_id": "m12",
+      "category": "debugging",
+      "difficulty": "advanced",
+      "type": "debugging",
+      "question": "Modul 12 - Implementasi MVC PHP: Perbaiki kode berikut agar tidak error.",
+      "code": "<p>Halo</h1>",
+      "options": [],
+      "answer": "<p>Halo</p>",
+      "explanation": "Tag pembuka dan penutup harus sesuai.",
+      "points": 10
+    },
+    {
+      "id": "q-m12-05",
+      "module_id": "m12",
+      "category": "melengkapi kode",
+      "difficulty": "beginner",
+      "type": "multiple_choice",
+      "question": "Modul 12 - Implementasi MVC PHP: Apa tujuan utama dari implementasi mvc php?",
+      "code": "",
+      "options": [
+        "Memahami dan menerapkan implementasi mvc php",
+        "Menghapus semua file proyek",
+        "Menghindari praktik kode",
+        "Menonaktifkan browser"
+      ],
+      "answer": "Memahami dan menerapkan implementasi mvc php",
+      "explanation": "Modul ini berfokus pada Membangun aplikasi PHP dengan struktur MVC profesional.",
+      "points": 10
+    },
+    {
+      "id": "q-m12-06",
+      "module_id": "m12",
+      "category": "membuat program",
+      "difficulty": "intermediate",
+      "type": "true_false",
+      "question": "Modul 12 - Implementasi MVC PHP: Implementasi MVC PHP harus dipraktikkan dengan contoh kode yang dapat dijalankan.",
+      "code": "",
+      "options": [
+        "Benar",
+        "Salah"
+      ],
+      "answer": "Benar",
+      "explanation": "Praktik langsung membantu siswa memahami konsep dan error.",
+      "points": 10
+    },
+    {
+      "id": "q-m12-07",
+      "module_id": "m12",
+      "category": "memodifikasi program",
+      "difficulty": "intermediate",
+      "type": "prediction",
+      "question": "Modul 12 - Implementasi MVC PHP: Apa hasil dari kode sederhana ini?",
+      "code": "let a=2; let b=3; console.log(a+b);",
+      "options": [],
+      "answer": "5",
+      "explanation": "2 + 3 menghasilkan 5.",
+      "points": 10
+    },
+    {
+      "id": "q-m12-08",
+      "module_id": "m12",
+      "category": "pemahaman konsep",
+      "difficulty": "advanced",
+      "type": "debugging",
+      "question": "Modul 12 - Implementasi MVC PHP: Perbaiki kode berikut agar tidak error.",
+      "code": "<p>Halo</h1>",
+      "options": [],
+      "answer": "<p>Halo</p>",
+      "explanation": "Tag pembuka dan penutup harus sesuai.",
+      "points": 10
+    },
+    {
+      "id": "q-m13-01",
+      "module_id": "m13",
+      "category": "pemahaman konsep",
+      "difficulty": "beginner",
+      "type": "multiple_choice",
+      "question": "Modul 13 - Final Fullstack Project: Apa tujuan utama dari final fullstack project?",
+      "code": "",
+      "options": [
+        "Memahami dan menerapkan final fullstack project",
+        "Menghapus semua file proyek",
+        "Menghindari praktik kode",
+        "Menonaktifkan browser"
+      ],
+      "answer": "Memahami dan menerapkan final fullstack project",
+      "explanation": "Modul ini berfokus pada Proyek fullstack dengan fitur login, CRUD, database, dan MVC.",
+      "points": 10
+    },
+    {
+      "id": "q-m13-02",
+      "module_id": "m13",
+      "category": "membaca kode",
+      "difficulty": "intermediate",
+      "type": "true_false",
+      "question": "Modul 13 - Final Fullstack Project: Final Fullstack Project harus dipraktikkan dengan contoh kode yang dapat dijalankan.",
+      "code": "",
+      "options": [
+        "Benar",
+        "Salah"
+      ],
+      "answer": "Benar",
+      "explanation": "Praktik langsung membantu siswa memahami konsep dan error.",
+      "points": 10
+    },
+    {
+      "id": "q-m13-03",
+      "module_id": "m13",
+      "category": "prediksi output",
+      "difficulty": "intermediate",
+      "type": "prediction",
+      "question": "Modul 13 - Final Fullstack Project: Apa hasil dari kode sederhana ini?",
+      "code": "let a=2; let b=3; console.log(a+b);",
+      "options": [],
+      "answer": "5",
+      "explanation": "2 + 3 menghasilkan 5.",
+      "points": 10
+    },
+    {
+      "id": "q-m13-04",
+      "module_id": "m13",
+      "category": "debugging",
+      "difficulty": "advanced",
+      "type": "debugging",
+      "question": "Modul 13 - Final Fullstack Project: Perbaiki kode berikut agar tidak error.",
+      "code": "<p>Halo</h1>",
+      "options": [],
+      "answer": "<p>Halo</p>",
+      "explanation": "Tag pembuka dan penutup harus sesuai.",
+      "points": 10
+    },
+    {
+      "id": "q-m13-05",
+      "module_id": "m13",
+      "category": "melengkapi kode",
+      "difficulty": "beginner",
+      "type": "multiple_choice",
+      "question": "Modul 13 - Final Fullstack Project: Apa tujuan utama dari final fullstack project?",
+      "code": "",
+      "options": [
+        "Memahami dan menerapkan final fullstack project",
+        "Menghapus semua file proyek",
+        "Menghindari praktik kode",
+        "Menonaktifkan browser"
+      ],
+      "answer": "Memahami dan menerapkan final fullstack project",
+      "explanation": "Modul ini berfokus pada Proyek fullstack dengan fitur login, CRUD, database, dan MVC.",
+      "points": 10
+    },
+    {
+      "id": "q-m13-06",
+      "module_id": "m13",
+      "category": "membuat program",
+      "difficulty": "intermediate",
+      "type": "true_false",
+      "question": "Modul 13 - Final Fullstack Project: Final Fullstack Project harus dipraktikkan dengan contoh kode yang dapat dijalankan.",
+      "code": "",
+      "options": [
+        "Benar",
+        "Salah"
+      ],
+      "answer": "Benar",
+      "explanation": "Praktik langsung membantu siswa memahami konsep dan error.",
+      "points": 10
+    },
+    {
+      "id": "q-m13-07",
+      "module_id": "m13",
+      "category": "memodifikasi program",
+      "difficulty": "intermediate",
+      "type": "prediction",
+      "question": "Modul 13 - Final Fullstack Project: Apa hasil dari kode sederhana ini?",
+      "code": "let a=2; let b=3; console.log(a+b);",
+      "options": [],
+      "answer": "5",
+      "explanation": "2 + 3 menghasilkan 5.",
+      "points": 10
+    },
+    {
+      "id": "q-m13-08",
+      "module_id": "m13",
+      "category": "pemahaman konsep",
+      "difficulty": "advanced",
+      "type": "debugging",
+      "question": "Modul 13 - Final Fullstack Project: Perbaiki kode berikut agar tidak error.",
+      "code": "<p>Halo</h1>",
+      "options": [],
+      "answer": "<p>Halo</p>",
+      "explanation": "Tag pembuka dan penutup harus sesuai.",
+      "points": 10
+    },
+    {
+      "id": "q-m14-01",
+      "module_id": "m14",
+      "category": "pemahaman konsep",
+      "difficulty": "beginner",
+      "type": "multiple_choice",
+      "question": "Modul 14 - Ujian dan Presentasi: Apa tujuan utama dari ujian dan presentasi?",
+      "code": "",
+      "options": [
+        "Memahami dan menerapkan ujian dan presentasi",
+        "Menghapus semua file proyek",
+        "Menghindari praktik kode",
+        "Menonaktifkan browser"
+      ],
+      "answer": "Memahami dan menerapkan ujian dan presentasi",
+      "explanation": "Modul ini berfokus pada Ujian teori, praktik live coding, dan presentasi proyek.",
+      "points": 10
+    },
+    {
+      "id": "q-m14-02",
+      "module_id": "m14",
+      "category": "membaca kode",
+      "difficulty": "intermediate",
+      "type": "true_false",
+      "question": "Modul 14 - Ujian dan Presentasi: Ujian dan Presentasi harus dipraktikkan dengan contoh kode yang dapat dijalankan.",
+      "code": "",
+      "options": [
+        "Benar",
+        "Salah"
+      ],
+      "answer": "Benar",
+      "explanation": "Praktik langsung membantu siswa memahami konsep dan error.",
+      "points": 10
+    },
+    {
+      "id": "q-m14-03",
+      "module_id": "m14",
+      "category": "prediksi output",
+      "difficulty": "intermediate",
+      "type": "prediction",
+      "question": "Modul 14 - Ujian dan Presentasi: Apa hasil dari kode sederhana ini?",
+      "code": "let a=2; let b=3; console.log(a+b);",
+      "options": [],
+      "answer": "5",
+      "explanation": "2 + 3 menghasilkan 5.",
+      "points": 10
+    },
+    {
+      "id": "q-m14-04",
+      "module_id": "m14",
+      "category": "debugging",
+      "difficulty": "advanced",
+      "type": "debugging",
+      "question": "Modul 14 - Ujian dan Presentasi: Perbaiki kode berikut agar tidak error.",
+      "code": "<p>Halo</h1>",
+      "options": [],
+      "answer": "<p>Halo</p>",
+      "explanation": "Tag pembuka dan penutup harus sesuai.",
+      "points": 10
+    },
+    {
+      "id": "q-m14-05",
+      "module_id": "m14",
+      "category": "melengkapi kode",
+      "difficulty": "beginner",
+      "type": "multiple_choice",
+      "question": "Modul 14 - Ujian dan Presentasi: Apa tujuan utama dari ujian dan presentasi?",
+      "code": "",
+      "options": [
+        "Memahami dan menerapkan ujian dan presentasi",
+        "Menghapus semua file proyek",
+        "Menghindari praktik kode",
+        "Menonaktifkan browser"
+      ],
+      "answer": "Memahami dan menerapkan ujian dan presentasi",
+      "explanation": "Modul ini berfokus pada Ujian teori, praktik live coding, dan presentasi proyek.",
+      "points": 10
+    },
+    {
+      "id": "q-m14-06",
+      "module_id": "m14",
+      "category": "membuat program",
+      "difficulty": "intermediate",
+      "type": "true_false",
+      "question": "Modul 14 - Ujian dan Presentasi: Ujian dan Presentasi harus dipraktikkan dengan contoh kode yang dapat dijalankan.",
+      "code": "",
+      "options": [
+        "Benar",
+        "Salah"
+      ],
+      "answer": "Benar",
+      "explanation": "Praktik langsung membantu siswa memahami konsep dan error.",
+      "points": 10
+    },
+    {
+      "id": "q-m14-07",
+      "module_id": "m14",
+      "category": "memodifikasi program",
+      "difficulty": "intermediate",
+      "type": "prediction",
+      "question": "Modul 14 - Ujian dan Presentasi: Apa hasil dari kode sederhana ini?",
+      "code": "let a=2; let b=3; console.log(a+b);",
+      "options": [],
+      "answer": "5",
+      "explanation": "2 + 3 menghasilkan 5.",
+      "points": 10
+    },
+    {
+      "id": "q-m14-08",
+      "module_id": "m14",
+      "category": "pemahaman konsep",
+      "difficulty": "advanced",
+      "type": "debugging",
+      "question": "Modul 14 - Ujian dan Presentasi: Perbaiki kode berikut agar tidak error.",
+      "code": "<p>Halo</h1>",
+      "options": [],
+      "answer": "<p>Halo</p>",
+      "explanation": "Tag pembuka dan penutup harus sesuai.",
+      "points": 10
+    }
+  ]
+}

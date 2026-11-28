@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}Evaluasi{% endblock %}
+{% block page_title %}Evaluasi & Penilaian{% endblock %}
+{% block content %}
+<section class="panel">
+  <div class="panel-header"><div><span class="eyebrow">Fase 8</span><h2>Rekap Evaluasi</h2></div>
+  <a class="button button-primary" href="/evaluasi/export.csv"><i data-lucide="download"></i> Ekspor CSV</a></div>
+  <div class="dashboard-grid">
+    <div>
+      <h3>Riwayat Kuis/Soal</h3>
+      <div style="overflow:auto"><table class="data" style="width:100%;border-collapse:collapse"><thead><tr><th>Soal</th><th>Jawaban</th><th>Benar</th><th>Skor</th><th>Waktu</th></tr></thead><tbody>
+      {% for a in attempts %}<tr><td>{{ a.question_id }}</td><td>{{ a.answer }}</td><td>{{ 'Ya' if a.is_correct else 'Tidak' }}</td><td>{{ a.score }}</td><td>{{ a.created_at }}</td></tr>{% else %}<tr><td colspan="5" class="muted">Belum ada data.</td></tr>{% endfor %}
+      </tbody></table></div>
+    </div>
+    <div>
+      <h3>Riwayat Praktikum</h3>
+      <div style="overflow:auto"><table class="data" style="width:100%;border-collapse:collapse"><thead><tr><th>Minggu</th><th>Latihan</th><th>Status</th><th>Skor</th><th>Waktu</th></tr></thead><tbody>
+      {% for s in submissions %}<tr><td>{{ s.week_id }}</td><td>{{ s.exercise_id }}</td><td>{{ s.status }}</td><td>{{ s.score }}</td><td>{{ s.created_at }}</td></tr>{% else %}<tr><td colspan="5" class="muted">Belum ada data.</td></tr>{% endfor %}
+      </tbody></table></div>
+    </div>
+  </div>
+</section>
+<style>table.data th,table.data td{border:1px solid var(--border);padding:6px 8px;text-align:left;font-size:.9rem}table.data th{background:var(--surface-soft)}</style>
+{% endblock %}

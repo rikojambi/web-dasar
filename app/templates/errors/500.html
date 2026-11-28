@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+
+{% block title %}Kesalahan Server{% endblock %}
+{% block page_title %}Kesalahan Server{% endblock %}
+
+{% block content %}
+<section class="error-card">
+  <i data-lucide="triangle-alert"></i>
+  <h1>500 — Terjadi kesalahan internal</h1>
+  <p>Periksa <code>data/server.log</code> untuk detail kesalahan. Data aplikasi tidak dihapus.</p>
+  <a class="button button-primary" href="/"><i data-lucide="house"></i> Kembali ke Dashboard</a>
+</section>
+{% endblock %}

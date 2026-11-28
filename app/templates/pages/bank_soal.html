@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% block title %}Bank Soal{% endblock %}
+{% block page_title %}Bank Soal{% endblock %}
+{% block content %}
+<section class="panel">
+  <div class="panel-header"><div><span class="eyebrow">Fase 8</span><h2>Bank Soal</h2></div></div>
+  <form method="get" class="inline-form" style="margin-bottom:12px;">
+    <select name="module"><option value="">Semua Modul</option>{% for m in modules %}<option value="{{ m.id }}" {% if module_filter==m.id %}selected{% endif %}>Modul {{ m.number }} - {{ m.title }}</option>{% endfor %}</select>
+    <select name="category"><option value="">Semua Kategori</option>{% for c in categories %}<option value="{{ c }}" {% if category==c %}selected{% endif %}>{{ c }}</option>{% endfor %}</select>
+    <select name="difficulty"><option value="">Semua Level</option>{% for d in ['beginner','intermediate','advanced'] %}<option value="{{ d }}" {% if difficulty==d %}selected{% endif %}>{{ d }}</option>{% endfor %}</select>
+    <button class="button button-primary" type="submit">Filter</button>
+  </form>
+  <p class="muted">{{ questions|length }} soal ditampilkan.</p>
+  {% for q in questions %}
+  <details class="note-box" style="margin:10px 0;"><summary><strong>{{ q.id }}</strong> · {{ q.category }} · {{ q.difficulty }} · {{ q.points }} poin<br>{{ q.question }}</summary>
+    {% if q.code %}<pre><code>{{ q.code }}</code></pre>{% endif %}
+    {% if q.options %}
+      <div>{% for opt in q.options %}<label style="display:block;margin:4px 0;"><input type="radio" name="ans-{{ q.id }}" value="{{ opt }}"> {{ opt }}</label>{% endfor %}</div>
+    {% else %}
+      <input type="text" id="ans-{{ q.id }}" style="width:100%;" placeholder="Jawaban Anda">
+    {% endif %}
+    <div class="inline-form" style="margin-top:8px;"><button class="button button-primary" onclick="checkAnswer('{{ q.id }}', {{ 'true' if q.options else 'false' }})">Periksa</button></div>
+    <div id="fb-{{ q.id }}" class="muted" style="margin-top:8px;"></div>
+  </details>
+  {% else %}
+  <p class="muted">Belum ada soal. Pastikan `data/content/questions.json` tersedia.</p>
+  {% endfor %}
+</section>
+{% endblock %}
+{% block extra_scripts %}
+<script>
+async function checkAnswer(qid, hasOptions){let answer=''; if(hasOptions){const el=document.querySelector(`input[name="ans-${qid}"]:checked`); answer=el?el.value:'';} else {answer=document.getElementById('ans-'+qid).value;} const r=await fetch('/api/assessment/check',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({question_id:qid,answer})}); const j=await r.json(); const fb=document.getElementById('fb-'+qid); if(!j.ok){fb.textContent=j.error||'Gagal'; return;} fb.innerHTML=(j.correct?'✅ Benar':'❌ Belum tepat')+` · Skor: ${j.score}<br><small>${j.explanation||''}</small>`;}
+</script>
+{% endblock %}

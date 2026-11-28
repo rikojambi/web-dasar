@@ -1,0 +1,128 @@
+{% extends "base.html" %}
+
+{% block title %}Pengaturan{% endblock %}
+{% block page_title %}Pengaturan Aplikasi{% endblock %}
+
+{% block content %}
+<div class="settings-grid">
+  <section class="panel">
+    <div class="panel-header">
+      <div>
+        <span class="eyebrow">Preferensi lokal</span>
+        <h2>Pengaturan umum</h2>
+      </div>
+    </div>
+    <form method="post" action="/pengaturan" class="form-grid">
+      <input type="hidden" name="action" value="settings">
+      <label class="field">
+        <span>Nama guru</span>
+        <input type="text" name="teacher_name" maxlength="80" value="{{ settings.teacher_name }}" required>
+      </label>
+      <label class="field">
+        <span>Semester aktif</span>
+        <select name="active_semester">
+          <option value="1"{% if settings.active_semester == '1' %} selected{% endif %}>Semester 1 — Frontend</option>
+          <option value="2"{% if settings.active_semester == '2' %} selected{% endif %}>Semester 2 — Backend & Fullstack</option>
+        </select>
+      </label>
+      <label class="field">
+        <span>Minggu aktif</span>
+        <select name="active_week">
+          {% for number in range(1, 21) %}
+            <option value="{{ number }}"{% if settings.active_week == number|string %} selected{% endif %}>Minggu {{ number }}</option>
+          {% endfor %}
+        </select>
+      </label>
+      <label class="field">
+        <span>Mode pengguna</span>
+        <select name="app_mode">
+          <option value="teacher"{% if settings.app_mode == 'teacher' %} selected{% endif %}>Mode Guru</option>
+          <option value="student"{% if settings.app_mode == 'student' %} selected{% endif %}>Mode Siswa</option>
+        </select>
+      </label>
+      <label class="field">
+        <span>Tema antarmuka</span>
+        <select name="theme">
+          <option value="light"{% if settings.theme == 'light' %} selected{% endif %}>Terang — cocok untuk materi</option>
+          <option value="dark"{% if settings.theme == 'dark' %} selected{% endif %}>Gelap — cocok untuk editor</option>
+        </select>
+      </label>
+      <label class="field">
+        <span>Ukuran teks</span>
+        <select name="font_scale">
+          {% for scale in [90, 100, 110, 120, 130] %}
+            <option value="{{ scale }}"{% if settings.font_scale == scale|string %} selected{% endif %}>{{ scale }}%</option>
+          {% endfor %}
+        </select>
+      </label>
+      <div class="form-actions">
+        <button class="button button-primary" type="submit"><i data-lucide="save"></i> Simpan Pengaturan</button>
+      </div>
+    </form>
+  </section>
+
+  <section class="panel" id="status-minggu">
+    <div class="panel-header">
+      <div>
+        <span class="eyebrow">Jurnal pembelajaran</span>
+        <h2>Status minggu aktif</h2>
+      </div>
+    </div>
+    {% if active_week %}
+      <p class="muted">Minggu {{ active_week.week_number }} — {{ active_week.focus }}</p>
+      <form method="post" action="/pengaturan" class="form-grid">
+        <input type="hidden" name="action" value="progress">
+        <input type="hidden" name="week_id" value="{{ active_week.id }}">
+        <label class="field">
+          <span>Status pembelajaran</span>
+          <select name="status">
+            {% for value, label in status_labels.items() %}
+              <option value="{{ value }}"{% if value == current_status %} selected{% endif %}>{{ label }}</option>
+            {% endfor %}
+          </select>
+        </label>
+        <div class="form-actions">
+          <button class="button button-primary" type="submit"><i data-lucide="check-check"></i> Simpan Status</button>
+        </div>
+      </form>
+      <hr class="divider">
+      <form method="post" action="/pengaturan" class="form-grid">
+        <input type="hidden" name="action" value="note">
+        <input type="hidden" name="week_id" value="{{ active_week.id }}">
+        <label class="field">
+          <span>Catatan guru minggu ini</span>
+          <textarea name="note" rows="6" maxlength="5000" placeholder="Tuliskan hal yang perlu diulang, kendala siswa, atau rencana perbaikan...">{{ current_note }}</textarea>
+        </label>
+        <div class="form-actions">
+          <button class="button button-secondary" type="submit"><i data-lucide="notebook-pen"></i> Simpan Catatan</button>
+        </div>
+      </form>
+    {% else %}
+      <p class="muted">Pilih minggu aktif terlebih dahulu.</p>
+    {% endif %}
+  </section>
+</div>
+
+<section class="panel">
+  <div class="panel-header">
+    <div>
+      <span class="eyebrow">Navigasi cepat</span>
+      <h2>Pilih minggu lain</h2>
+    </div>
+  </div>
+  <div class="week-grid compact">
+    {% for week in weeks %}
+      <form method="post" action="/pengaturan" class="week-form">
+        <input type="hidden" name="action" value="select_week">
+        <input type="hidden" name="week_id" value="{{ week.id }}">
+        <button type="submit" class="week-cell status-{{ week.status }}{% if active_week and week.id == active_week.id %} selected{% endif %}"
+                title="Minggu {{ week.week_number }} semester {{ week.semester }}">
+          <span class="week-number">{{ week.week_number }}</span>
+          <span class="week-focus">S{{ week.semester }} · {{ week.focus }}</span>
+          <span class="week-status">{{ week.status_label }}</span>
+        </button>
+      </form>
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}

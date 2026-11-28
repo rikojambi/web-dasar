@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+
+{% block title %}{{ module.title }}{% endblock %}
+{% block page_title %}{{ module.title }}{% endblock %}
+
+{% block content %}
+<section class="module-hero">
+  <span class="module-icon"><i data-lucide="{{ module.icon }}"></i></span>
+  <div>
+    <span class="pill pill-phase">{{ module.phase }}</span>
+    <h1>{{ module.title }}</h1>
+    <p>{{ module.description }}</p>
+  </div>
+</section>
+
+<div class="module-layout">
+  <section class="panel">
+    <div class="panel-header">
+      <div>
+        <span class="eyebrow">Yang akan tersedia</span>
+        <h2>Rencana fitur</h2>
+      </div>
+    </div>
+    <ul class="feature-list">
+      {% for feature in module.features %}
+        <li><i data-lucide="check"></i><span>{{ feature }}</span></li>
+      {% else %}
+        <li><i data-lucide="check"></i><span>Halaman ini sudah aktif pada Fase 1. Gunakan form di atas untuk menyimpan pengaturan.</span></li>
+      {% endfor %}
+    </ul>
+  </section>
+
+  <aside class="panel note-panel">
+    <div class="panel-header">
+      <div>
+        <span class="eyebrow">Status pembangunan</span>
+        <h2>Fondasi sudah aktif</h2>
+      </div>
+    </div>
+    <p>
+      Menu ini terhubung dengan rute nyata. Fitur penuh akan ditambahkan sesuai
+      <code>DEVELOPMENT_ROADMAP.md</code> tanpa menghapus data yang sudah ada.
+    </p>
+    <div class="note-box">
+      <i data-lucide="info"></i>
+      <span>Fase 1 menyediakan dashboard, SQLite, navigasi, pengaturan, backup, dan mode offline.</span>
+    </div>
+    <a class="button button-secondary full-width" href="/"><i data-lucide="arrow-left"></i> Kembali ke Dashboard</a>
+  </aside>
+</div>
+{% endblock %}

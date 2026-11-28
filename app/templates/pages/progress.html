@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}Progress Pembelajaran{% endblock %}
+{% block page_title %}Progress Pembelajaran{% endblock %}
+{% block content %}
+<section class="stat-grid">
+  <article class="stat-card"><span class="stat-icon icon-blue"><i data-lucide="calendar-range"></i></span><div><strong>{{ overview.total_weeks }}</strong><span>Minggu</span></div></article>
+  <article class="stat-card"><span class="stat-icon icon-green"><i data-lucide="circle-check-big"></i></span><div><strong>{{ overview.completed }}</strong><span>Selesai</span></div></article>
+  <article class="stat-card"><span class="stat-icon icon-orange"><i data-lucide="clock-3"></i></span><div><strong>{{ overview.in_progress }}</strong><span>Sedang diajarkan</span></div></article>
+  <article class="stat-card"><span class="stat-icon icon-purple"><i data-lucide="rotate-ccw"></i></span><div><strong>{{ overview.review }}</strong><span>Perlu pengulangan</span></div></article>
+</section>
+<section class="panel"><div class="panel-header"><div><span class="eyebrow">Grafik</span><h2>Capaian per Status</h2></div></div><canvas id="progressChart" height="120"></canvas></section>
+<section class="panel"><div class="panel-header"><div><span class="eyebrow">Semester 1</span><h2>Frontend Web Development</h2></div></div><div class="week-grid compact">{% for w in sem1 %}<a class="week-cell status-{{ w.status }}" href="/materi/{{ w.id }}"><span class="week-number">M{{ w.week_number }}</span><span class="week-focus">{{ w.focus }}</span><span class="week-status">{{ status_labels.get(w.status,w.status) }}</span></a>{% endfor %}</div></section>
+<section class="panel"><div class="panel-header"><div><span class="eyebrow">Semester 2</span><h2>Backend & Fullstack</h2></div></div><div class="week-grid compact">{% for w in sem2 %}<a class="week-cell status-{{ w.status }}" href="/materi/{{ w.id }}"><span class="week-number">M{{ w.week_number }}</span><span class="week-focus">{{ w.focus }}</span><span class="week-status">{{ status_labels.get(w.status,w.status) }}</span></a>{% endfor %}</div></section>
+{% endblock %}
+{% block extra_scripts %}
+<script src="{{ url_for('static', filename='vendor/chart.umd.min.js') }}"></script>
+<script>
+const ctx=document.getElementById('progressChart');
+if(ctx&&window.Chart){new Chart(ctx,{type:'bar',data:{labels:['Belum diajarkan','Sedang diajarkan','Selesai','Perlu pengulangan'],datasets:[{label:'Jumlah minggu',data:[{{ overview.not_taught }},{{ overview.in_progress }},{{ overview.completed }},{{ overview.review }}],backgroundColor:['#94a3b8','#2563eb','#16a34a','#d97706']}]},options:{responsive:true,plugins:{legend:{display:false}},scales:{y:{beginAtZero:true,ticks:{precision:0}}}}});}
+</script>
+{% endblock %}

@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% block title %}Materi{% endblock %}
+{% block page_title %}Materi Pembelajaran{% endblock %}
+{% block content %}
+{% if not week %}
+<section class="panel"><p>Materi belum tersedia. Pastikan data kurikulum sudah dibuat.</p></section>
+{% else %}
+<section class="hero-card">
+  <div class="hero-copy">
+    <span class="pill pill-primary">Semester {{ week.semester }} · Minggu {{ week.week_number }} · {{ week.total_jp or 8 }} JP</span>
+    <h1>{{ week.title }}</h1>
+    <p>{{ week.description }}</p>
+    <div class="status-line"><span class="status-chip status-{{ progress }}">{{ progress_label }}</span>{% if module %}<span>Modul {{ module.number }}: {{ module.title }}</span>{% endif %}</div>
+    <div class="hero-actions">
+      <a class="button button-primary" href="/live-coding?week={{ week.id }}"><i data-lucide="code-2"></i> Buka Live Coding</a>
+      <a class="button button-secondary" href="/praktikum?week={{ week.id }}"><i data-lucide="flask-conical"></i> Praktikum</a>
+    </div>
+  </div>
+</section>
+<div class="dashboard-grid">
+  <section class="panel"><div class="panel-header"><div><span class="eyebrow">Tujuan Pembelajaran</span><h2>Apa yang dipelajari</h2></div></div><ul class="feature-list">{% for o in week.objectives or [] %}<li><i data-lucide="target"></i><span>{{ o }}</span></li>{% endfor %}</ul></section>
+  <section class="panel"><div class="panel-header"><div><span class="eyebrow">Prasyarat</span><h2>Sebelum mulai</h2></div></div><ul class="feature-list">{% for p in week.prerequisites or [] %}<li><i data-lucide="check-circle-2"></i><span>{{ p }}</span></li>{% else %}<li><i data-lucide="check-circle-2"></i><span>Tidak ada prasyarat khusus.</span></li>{% endfor %}</ul></section>
+</div>
+<section class="panel"><div class="panel-header"><div><span class="eyebrow">Konsep</span><h2>Penjelasan Konsep</h2></div></div>{% for c in week.concepts or [] %}<details class="note-box" style="margin:8px 0;"><summary><strong>{{ c.term }}</strong></summary><p style="margin:8px 0 0;">{{ c.explanation }}</p></details>{% endfor %}</section>
+{% if week.visual and week.visual.code %}<section class="panel"><div class="panel-header"><div><span class="eyebrow">Ilustrasi Visual</span><h2>Diagram</h2></div></div><pre class="mermaid">{{ week.visual.code }}</pre></section>{% endif %}
+<section class="panel"><div class="panel-header"><div><span class="eyebrow">Analogi</span><h2>Analogi Kehidupan Sehari-hari</h2></div></div><p>{{ week.analogy }}</p></section>
+<section class="panel"><div class="panel-header"><div><span class="eyebrow">Sintaks Dasar</span><h2>Contoh Sintaks</h2></div></div>{% for s in week.syntax or [] %}<h4>{{ s.label }}</h4><pre><code class="language-{{ s.language }}">{{ s.code }}</code></pre>{% endfor %}</section>
+<section class="panel"><div class="panel-header"><div><span class="eyebrow">Contoh Kode</span><h2>{{ week.example.title if week.example else 'Contoh' }}</h2></div></div>{% if week.example %}<pre><code class="language-{{ week.example.language }}">{{ week.example.code }}</code></pre><h4>Penjelasan baris demi baris</h4><ul class="feature-list">{% for line in week.example.line_explanations or [] %}<li><i data-lucide="corner-down-right"></i><span>{{ line }}</span></li>{% endfor %}</ul>{% endif %}</section>
+<section class="panel"><div class="panel-header"><div><span class="eyebrow">Live Coding Guru</span><h2>{{ week.live_coding.title if week.live_coding else 'Demonstrasi' }}</h2></div></div>{% if week.live_coding %}{% for step in week.live_coding.steps or [] %}<details class="note-box" style="margin:8px 0;"><summary><strong>{{ step.title }}</strong> — {{ step.instruction }}</summary><pre><code>{{ step.code }}</code></pre><p><strong>Penjelasan:</strong> {{ step.explanation }}</p><p><strong>Hasil yang diharapkan:</strong> {{ step.expected }}</p></details>{% endfor %}{% endif %}</section>
+<div class="dashboard-grid">
+  <section class="panel"><div class="panel-header"><div><span class="eyebrow">Kesalahan Umum</span><h2>Hati-hati</h2></div></div><ul class="feature-list">{% for m in week.common_mistakes or [] %}<li><i data-lucide="triangle-alert"></i><span>{{ m }}</span></li>{% endfor %}</ul></section>
+  <section class="panel"><div class="panel-header"><div><span class="eyebrow">Tantangan</span><h2>{{ week.challenge.title if week.challenge else 'Tantangan' }}</h2></div></div>{% if week.challenge %}<p>{{ week.challenge.instruction }}</p><details class="note-box"><summary>Petunjuk</summary><p>{{ week.challenge.hint }}</p></details>{% endif %}</section>
+</div>
+<section class="panel"><div class="panel-header"><div><span class="eyebrow">Latihan Mandiri</span><h2>Praktik Mandiri</h2></div></div><p>{{ week.independent_practice.instruction if week.independent_practice else '' }}</p><ul class="feature-list">{% for c in (week.independent_practice.criteria if week.independent_practice else []) %}<li><i data-lucide="check"></i><span>{{ c }}</span></li>{% endfor %}</ul></section>
+<section class="panel"><div class="panel-header"><div><span class="eyebrow">Kriteria Keberhasilan & Refleksi</span><h2>Evaluasi Diri</h2></div></div><h4>Kriteria Keberhasilan</h4><ul class="feature-list">{% for c in week.success_criteria or [] %}<li><i data-lucide="badge-check"></i><span>{{ c }}</span></li>{% endfor %}</ul><h4>Refleksi</h4><ul class="feature-list">{% for r in week.reflection or [] %}<li><i data-lucide="message-circle-question"></i><span>{{ r }}</span></li>{% endfor %}</ul>
+<form method="post" action="/pengaturan" class="form-grid" style="margin-top:16px;">
+  <input type="hidden" name="action" value="progress"><input type="hidden" name="week_id" value="{{ week.id }}">
+  <label class="field"><span>Status minggu ini</span><select name="status">{% for v,l in status_labels.items() %}<option value="{{ v }}" {% if v==progress %}selected{% endif %}>{{ l }}</option>{% endfor %}</select></label>
+  <div class="form-actions"><button class="button button-primary" type="submit">Simpan Status</button></div>
+</form>
+<form method="post" action="/pengaturan" class="form-grid" style="margin-top:8px;">
+  <input type="hidden" name="action" value="note"><input type="hidden" name="week_id" value="{{ week.id }}">
+  <label class="field"><span>Catatan Guru</span><textarea name="note" rows="4">{{ note }}</textarea></label>
+  <div class="form-actions"><button class="button button-secondary" type="submit">Simpan Catatan</button></div>
+</form>
+</section>
+{% endif %}
+{% endblock %}
+{% block extra_scripts %}
+<script src="{{ url_for('static', filename='vendor/mermaid.min.js') }}"></script>
+<script>if(window.mermaid){mermaid.initialize({startOnLoad:true,theme: document.documentElement.dataset.theme==='dark'?'dark':'default'});}</script>
+<script src="{{ url_for('static', filename='vendor/highlight.min.js') }}"></script>
+<script>if(window.hljs){hljs.highlightAll();}</script>
+{% endblock %}

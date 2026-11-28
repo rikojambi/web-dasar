@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block title %}SQL Lab{% endblock %}
+{% block page_title %}Database Playground{% endblock %}
+{% block extra_head %}
+<style>.sql-grid{display:grid;grid-template-columns:280px 1fr;gap:12px}.pane{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:12px}textarea.sql{width:100%;min-height:180px;font-family:Consolas,monospace}table.data{width:100%;border-collapse:collapse}table.data th,table.data td{border:1px solid var(--border);padding:6px 8px;font-size:.9rem;text-align:left}table.data th{background:var(--surface-soft)}@media(max-width:1000px){.sql-grid{grid-template-columns:1fr}}</style>
+{% endblock %}
+{% block content %}
+<section class="panel">
+  <div class="panel-header"><div><span class="eyebrow">Fase 6</span><h2>Database Playground SQLite</h2></div>
+  <div class="inline-form"><select id="db-select">{% for k,v in dbs.items() %}<option value="{{ k }}" {% if k==current %}selected{% endif %}>{{ v.label }}</option>{% endfor %}</select><button class="button button-secondary" id="btn-reset">Reset DB</button><button class="button button-primary" id="btn-run">Jalankan Query</button></div></div>
+  <div class="sql-grid">
+    <aside class="pane"><h3>Skema</h3><div id="schema">{% for t in schema %}<details open style="margin-bottom:8px;"><summary><strong>{{ t.name }}</strong></summary><ul>{% for c in t.columns %}<li>{{ c.name }} <small class="muted">{{ c.type }}{% if c.pk %} PK{% endif %}</small></li>{% endfor %}</ul></details>{% endfor %}</div>
+    <h4>ERD (Mermaid)</h4><pre class="mermaid" id="erd">erDiagram
+{% for t in schema %}  {{ t.name }} {
+{% for c in t.columns %}    {{ c.type|replace(' ','_') }} {{ c.name }}
+{% endfor %}  }
+{% endfor %}</pre></aside>
+    <div class="pane">
+      <label class="field"><span>SQL Query</span><textarea class="sql" id="sql">SELECT * FROM {{ schema[0].name if schema else 'sqlite_master' }} LIMIT 20;</textarea></label>
+      <div id="result" class="muted" style="margin-top:12px;">Hasil query akan tampil di sini.</div>
+    </div>
+  </div>
+</section>
+{% endblock %}
+{% block extra_scripts %}
+<script src="{{ url_for('static', filename='vendor/mermaid.min.js') }}"></script>
+<script>if(window.mermaid){mermaid.initialize({startOnLoad:true});}</script>
+<script>
+const dbSelect=document.getElementById('db-select');
+dbSelect.onchange=()=>location.href='/sql-lab?db='+encodeURIComponent(dbSelect.value);
+document.getElementById('btn-run').onclick=async()=>{
+  const sql=document.getElementById('sql').value; const db=dbSelect.value;
+  const r=await fetch('/api/sql-lab/query',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({db,sql})}); const j=await r.json();
+  const out=document.getElementById('result');
+  if(!j.ok){out.innerHTML='<div class="note-box" style="color:#dc2626">'+j.error+'</div>'; return;}
+  if(j.type==='exec'){out.innerHTML='<div class="note-box">'+j.message+'</div>'; return;}
+  let html='<div class="muted">'+j.rowcount+' baris</div><div style="overflow:auto"><table class="data"><thead><tr>'+j.columns.map(c=>`<th>${c}</th>`).join('')+'</tr></thead><tbody>';
+  html+=j.rows.map(row=>'<tr>'+j.columns.map(c=>`<td>${row[c]===null?'NULL':String(row[c])}</td>`).join('')+'</tr>').join('');
+  html+='</tbody></table></div>'; out.innerHTML=html;
+};
+document.getElementById('btn-reset').onclick=async()=>{if(!confirm('Reset database contoh ini?')) return; const r=await fetch('/api/sql-lab/reset',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({db:dbSelect.value})}); const j=await r.json(); alert(j.message||j.error); location.reload();};
+</script>
+{% endblock %}

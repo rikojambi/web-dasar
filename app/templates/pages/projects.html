@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}Contoh Proyek{% endblock %}
+{% block page_title %}Contoh Proyek{% endblock %}
+{% block content %}
+<section class="panel">
+  <div class="panel-header"><div><span class="eyebrow">Fase 9</span><h2>Template & Contoh Proyek</h2><p class="muted">Template dapat diekspor sebagai ZIP dan dijalankan lokal.</p></div></div>
+  <div class="stat-grid">
+    {% for t in templates %}
+    <article class="stat-card" style="display:block;">
+      <strong>{{ t.title }}</strong>
+      <div class="muted" style="margin:6px 0;">{{ t.category }} · {{ t.slug }}</div>
+      <p style="font-size:.92rem">{{ t.description }}</p>
+      <details><summary>Langkah & Tantangan</summary><p><strong>Tujuan:</strong> {{ t.objective }}</p><ol>{% for s in t.steps or [] %}<li>{{ s }}</li>{% endfor %}</ol><p><strong>Tantangan:</strong></p><ul>{% for c in t.challenges or [] %}<li>{{ c }}</li>{% endfor %}</ul></details>
+      <div class="inline-form" style="margin-top:10px;"><a class="button button-primary" href="/api/projects/export/{{ t.slug }}"><i data-lucide="download"></i> Export ZIP</a></div>
+    </article>
+    {% else %}
+    <p class="muted">Template proyek belum tersedia. Pastikan `data/content/project_templates.json` ada.</p>
+    {% endfor %}
+  </div>
+</section>
+<section class="panel"><div class="panel-header"><div><span class="eyebrow">Import</span><h2>Import Proyek ZIP</h2></div></div>
+  <form id="import-form" enctype="multipart/form-data" class="inline-form"><input type="file" name="file" accept=".zip" required><button class="button button-secondary" type="submit">Import</button></form>
+  <div id="import-msg" class="muted" style="margin-top:8px;"></div>
+</section>
+{% endblock %}
+{% block extra_scripts %}
+<script>
+document.getElementById('import-form').onsubmit=async(e)=>{e.preventDefault(); const fd=new FormData(e.target); const r=await fetch('/api/projects/import',{method:'POST',body:fd}); const j=await r.json(); document.getElementById('import-msg').textContent=j.message||j.error||'Selesai';};
+</script>
+{% endblock %}

@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block title %}PHP Lab{% endblock %}
+{% block page_title %}PHP Lab{% endblock %}
+{% block extra_head %}
+<link rel="stylesheet" href="{{ url_for('static', filename='vendor/codemirror.min.css') }}">
+<style>.split{display:grid;grid-template-columns:260px 1fr 1fr;gap:12px}.pane{background:var(--surface);border:1px solid var(--border);border-radius:12px;overflow:hidden}.pane h3{margin:0;padding:10px 12px;border-bottom:1px solid var(--border);background:var(--surface-soft)}.CodeMirror{height:420px;font-size:14px}.frame{width:100%;height:420px;border:0;background:#fff}.files button{display:block;width:100%;text-align:left;padding:8px 10px;border:0;background:none;color:var(--text)}.files button.active,.files button:hover{background:var(--primary-soft)}@media(max-width:1100px){.split{grid-template-columns:1fr}}</style>
+{% endblock %}
+{% block content %}
+<section class="panel">
+  <div class="panel-header"><div><span class="eyebrow">Fase 5</span><h2>Lingkungan PHP Lokal</h2><p class="muted">{{ php_version }}</p></div>
+  <div class="inline-form"><button class="button button-secondary" id="php-stop">Stop Server</button><button class="button button-primary" id="php-start">Start Server</button><button class="button button-secondary" id="php-save">Simpan</button></div></div>
+  <p class="muted" id="php-status">Status: {{ php_state.url if php_state else 'belum berjalan' }}</p>
+  <div class="split">
+    <div class="pane"><h3>File Workspace {{ workspace }}</h3><div class="files" id="php-files">{% for f in files %}<button data-name="{{ f.name }}" class="{{ 'active' if f.name==active_file else '' }}">{{ f.name }}</button>{% endfor %}</div><div style="padding:10px"><button class="button button-secondary" id="php-new">File Baru</button></div></div>
+    <div class="pane"><h3>Editor — <span id="php-active">{{ active_file }}</span></h3><textarea id="php-editor">{{ active_content }}</textarea></div>
+    <div class="pane"><h3>Preview PHP</h3><iframe id="php-frame" class="frame" src="{{ php_state.url if php_state else 'about:blank' }}"></iframe></div>
+  </div>
+</section>
+{% endblock %}
+{% block extra_scripts %}
+<script src="{{ url_for('static', filename='vendor/codemirror.min.js') }}"></script>
+<script src="{{ url_for('static', filename='vendor/codemirror-mode-xml.min.js') }}"></script>
+<script src="{{ url_for('static', filename='vendor/codemirror-mode-css.min.js') }}"></script>
+<script src="{{ url_for('static', filename='vendor/codemirror-mode-javascript.min.js') }}"></script>
+<script src="{{ url_for('static', filename='vendor/codemirror-mode-htmlmixed.min.js') }}"></script>
+<script src="{{ url_for('static', filename='vendor/codemirror-mode-clike.min.js') }}"></script>
+<script src="{{ url_for('static', filename='vendor/codemirror-mode-php.min.js') }}"></script>
+<script>
+const workspace={{ workspace|tojson }}; let active={{ active_file|tojson }}; let buffers={[active]: {{ active_content|tojson }}};
+const cm=CodeMirror.fromTextArea(document.getElementById('php-editor'),{lineNumbers:true,mode:'application/x-httpd-php',lineWrapping:true,indentUnit:2});
+function modeFor(n){if(n.endsWith('.css')) return 'css'; if(n.endsWith('.js')) return 'javascript'; if(n.endsWith('.php')) return 'application/x-httpd-php'; return 'htmlmixed';}
+async function load(n){buffers[active]=cm.getValue(); if(buffers[n]===undefined){const r=await fetch(`/api/php-lab/file?workspace=${workspace}&name=${encodeURIComponent(n)}`); const j=await r.json(); buffers[n]=j.content||'';} active=n; cm.setValue(buffers[n]); cm.setOption('mode',modeFor(n)); document.getElementById('php-active').textContent=n; document.querySelectorAll('#php-files button').forEach(b=>b.classList.toggle('active',b.dataset.name===n));}
+document.querySelectorAll('#php-files button').forEach(b=>b.onclick=()=>load(b.dataset.name));
+document.getElementById('php-save').onclick=async()=>{buffers[active]=cm.getValue(); await fetch('/api/php-lab/file',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({workspace,name:active,content:buffers[active]})}); document.getElementById('php-status').textContent='Tersimpan. Refresh preview.'; document.getElementById('php-frame').contentWindow.location.reload();};
+document.getElementById('php-start').onclick=async()=>{const r=await fetch('/api/php-lab/start',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({workspace})}); const j=await r.json(); if(j.ok){document.getElementById('php-status').textContent='Berjalan: '+j.url; document.getElementById('php-frame').src=j.url;} else alert(j.error||'Gagal');};
+document.getElementById('php-stop').onclick=async()=>{await fetch('/api/php-lab/stop',{method:'POST'}); document.getElementById('php-status').textContent='Server dihentikan.';};
+document.getElementById('php-new').onclick=async()=>{const name=prompt('Nama file (mis. public/test.php):'); if(!name)return; const r=await fetch('/api/php-lab/create',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({workspace,name,content:'<?php\n// kode PHP\n'})}); const j=await r.json(); if(j.ok) location.href=`/php-lab?workspace=${workspace}&file=${encodeURIComponent(j.name)}`;};
+</script>
+{% endblock %}

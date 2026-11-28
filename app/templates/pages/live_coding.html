@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+{% block title %}Live Coding{% endblock %}
+{% block page_title %}Live Coding{% endblock %}
+{% block extra_head %}
+<link rel="stylesheet" href="{{ url_for('static', filename='vendor/codemirror.min.css') }}">
+<style>
+.live-layout{display:grid;grid-template-columns:240px 1fr 1fr;gap:12px;min-height:70vh}
+.live-panel{background:var(--surface);border:1px solid var(--border);border-radius:12px;overflow:hidden;display:flex;flex-direction:column}
+.live-panel h3{margin:0;padding:10px 12px;font-size:.9rem;border-bottom:1px solid var(--border);background:var(--surface-soft)}
+.file-list{list-style:none;margin:0;padding:8px;overflow:auto}
+.file-list button{width:100%;text-align:left;padding:8px 10px;border:0;background:transparent;color:var(--text);border-radius:8px}
+.file-list button.active,.file-list button:hover{background:var(--primary-soft);color:var(--primary)}
+#editor{flex:1;min-height:420px}.CodeMirror{height:100%;font-size:15px}
+.preview-frame{width:100%;height:100%;min-height:420px;border:0;background:white}
+.toolbar{display:flex;gap:8px;flex-wrap:wrap;padding:10px;border-bottom:1px solid var(--border);background:var(--surface-soft)}
+.toolbar .button{padding:8px 10px}
+.present .live-layout{grid-template-columns:1fr 1fr}.present .file-panel{display:none}.present .CodeMirror{font-size:22px}
+@media (max-width:1100px){.live-layout{grid-template-columns:1fr}.preview-frame,.CodeMirror{min-height:320px}}
+</style>
+{% endblock %}
+{% block content %}
+<section class="panel">
+  <div class="panel-header"><div><span class="eyebrow">Fase 3/4</span><h2>Live Coding & Playground</h2><p class="muted">Workspace: <strong>{{ workspace }}</strong>{% if week %} · Minggu {{ week.week_number }}: {{ week.title }}{% endif %}</p></div>
+  <div class="inline-form">
+    <button class="button button-secondary" id="btn-present"><i data-lucide="presentation"></i> Presentasi</button>
+    <button class="button button-secondary" id="btn-run"><i data-lucide="play"></i> Jalankan</button>
+    <button class="button button-primary" id="btn-save"><i data-lucide="save"></i> Simpan</button>
+  </div></div>
+  <div class="toolbar">
+    <button class="button button-secondary" id="btn-new-file">File Baru</button>
+    <button class="button button-secondary" id="btn-delete-file">Hapus File</button>
+    <select id="viewport"><option value="100%">Desktop</option><option value="768px">Tablet</option><option value="390px">Mobile</option></select>
+    <span class="muted" id="status-msg">Siap.</span>
+  </div>
+  <div class="live-layout" id="live-layout">
+    <aside class="live-panel file-panel"><h3>File Explorer</h3><ul class="file-list" id="file-list">{% for f in files %}<li><button data-name="{{ f.name }}" class="{{ 'active' if f.name==active_file else '' }}">{{ f.name }}</button></li>{% endfor %}</ul></aside>
+    <section class="live-panel"><h3>Editor — <span id="active-name">{{ active_file }}</span></h3><textarea id="editor">{{ active_content }}</textarea></section>
+    <section class="live-panel"><h3>Live Preview</h3><div style="flex:1;padding:8px;background:#cbd5e1;overflow:auto;"><iframe id="preview" class="preview-frame" sandbox="allow-scripts allow-same-origin"></iframe></div></section>
+  </div>
+</section>
+{% endblock %}
+{% block extra_scripts %}
+<script src="{{ url_for('static', filename='vendor/codemirror.min.js') }}"></script>
+<script src="{{ url_for('static', filename='vendor/codemirror-mode-xml.min.js') }}"></script>
+<script src="{{ url_for('static', filename='vendor/codemirror-mode-css.min.js') }}"></script>
+<script src="{{ url_for('static', filename='vendor/codemirror-mode-javascript.min.js') }}"></script>
+<script src="{{ url_for('static', filename='vendor/codemirror-mode-htmlmixed.min.js') }}"></script>
+<script>
+const workspace={{ workspace|tojson }};
+let activeFile={{ active_file|tojson }};
+const files={{ files|tojson }};
+const byName=Object.fromEntries(files.map(f=>[f.name,f]));
+let buffers={[activeFile]: {{ active_content|tojson }}};
+const cm=CodeMirror.fromTextArea(document.getElementById('editor'),{lineNumbers:true,mode:'htmlmixed',theme:'default',lineWrapping:true,indentUnit:2,tabSize:2});
+function modeFor(name){if(name.endsWith('.css')) return 'css'; if(name.endsWith('.js')) return 'javascript'; return 'htmlmixed';}
+function status(msg){document.getElementById('status-msg').textContent=msg;}
+async function loadFile(name){buffers[activeFile]=cm.getValue(); if(buffers[name]===undefined){const r=await fetch(`/api/live-coding/file?workspace=${encodeURIComponent(workspace)}&name=${encodeURIComponent(name)}`); const j=await r.json(); buffers[name]=j.content||'';} activeFile=name; cm.setValue(buffers[name]); cm.setOption('mode',modeFor(name)); document.getElementById('active-name').textContent=name; document.querySelectorAll('#file-list button').forEach(b=>b.classList.toggle('active',b.dataset.name===name));}
+document.querySelectorAll('#file-list button').forEach(b=>b.addEventListener('click',()=>loadFile(b.dataset.name)));
+function buildPreview(){buffers[activeFile]=cm.getValue(); let html=buffers['index.html']||''; const css=buffers['style.css']||''; const js=buffers['script.js']||''; html=html.replace(/<link[^>]+href=["']style\.css["'][^>]*>/i, `<style>${css}</style>`); html=html.replace(/<script[^>]+src=["']script\.js["'][^>]*><\/script>/i, `<script>${js.replace(/<\/script>/g,'<\\/script>')}<\/script>`); document.getElementById('preview').srcdoc=html;}
+async function save(){buffers[activeFile]=cm.getValue(); await fetch('/api/live-coding/file',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({workspace,name:activeFile,content:buffers[activeFile]})}); status('Tersimpan '+new Date().toLocaleTimeString('id-ID')); buildPreview();}
+document.getElementById('btn-save').onclick=save; document.getElementById('btn-run').onclick=buildPreview;
+document.getElementById('btn-new-file').onclick=async()=>{const name=prompt('Nama file baru (contoh: about.html):'); if(!name) return; const r=await fetch('/api/live-coding/create',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({workspace,name,content:''})}); const j=await r.json(); if(j.ok){location.href=`/live-coding?workspace=${encodeURIComponent(workspace)}&file=${encodeURIComponent(j.name)}`;} else alert(j.error||'Gagal');};
+document.getElementById('btn-delete-file').onclick=async()=>{if(!confirm('Hapus '+activeFile+'?')) return; await fetch('/api/live-coding/file',{method:'DELETE',headers:{'Content-Type':'application/json'},body:JSON.stringify({workspace,name:activeFile})}); location.href=`/live-coding?workspace=${encodeURIComponent(workspace)}`;};
+document.getElementById('viewport').onchange=e=>{document.getElementById('preview').style.width=e.target.value; document.getElementById('preview').style.margin='0 auto'; document.getElementById('preview').style.display='block';};
+document.getElementById('btn-present').onclick=()=>document.body.classList.toggle('present');
+let t; cm.on('change',()=>{clearTimeout(t); t=setTimeout(buildPreview,400);}); buildPreview();
+</script>
+{% endblock %}

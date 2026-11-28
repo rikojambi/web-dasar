@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block title %}Praktikum{% endblock %}
+{% block page_title %}Praktikum{% endblock %}
+{% block content %}
+<section class="panel">
+  <div class="panel-header"><div><span class="eyebrow">Fase 8</span><h2>Latihan Praktik</h2></div>
+  <form method="get" class="inline-form"><select name="week">{% for w in weeks %}<option value="{{ w.id }}" {% if selected_week and w.id==selected_week.id %}selected{% endif %}>Minggu {{ w.week_number }} - {{ w.title }}</option>{% endfor %}</select><button class="button button-primary" type="submit">Buka</button></form></div>
+  {% if selected_week %}<p><strong>Minggu {{ selected_week.week_number }}:</strong> {{ selected_week.title }}</p>{% endif %}
+  {% if not week_practice %}
+  <p class="muted">Data latihan untuk minggu ini belum dimuat. Jalankan generator konten atau pastikan `data/content/practice.json` tersedia.</p>
+  {% else %}
+  {% for ex in week_practice.exercises %}
+  <details class="note-box" style="margin:10px 0;"><summary><strong>{{ ex.title }}</strong> <span class="muted">({{ ex.type }} · {{ ex.difficulty }})</span></summary>
+    <p>{{ ex.instruction }}</p>
+    <p><strong>Tujuan:</strong> {{ ex.objective }}</p>
+    {% if ex.starter_code %}<pre><code>{{ ex.starter_code }}</code></pre>{% endif %}
+    <p><strong>Output diharapkan:</strong> {{ ex.expected_output }}</p>
+    <details><summary>Petunjuk</summary><ul>{% for h in ex.hints or [] %}<li>{{ h }}</li>{% endfor %}</ul></details>
+    <textarea id="code-{{ ex.id }}" style="width:100%;min-height:140px;font-family:Consolas,monospace" placeholder="Tulis kode/jawaban Anda...">{{ ex.starter_code or '' }}</textarea>
+    <div class="inline-form" style="margin-top:8px;"><button class="button button-primary" onclick="submitPractice({{ selected_week.id }}, '{{ ex.id }}')">Kirim</button><button class="button button-secondary" onclick="toggleSol('{{ ex.id }}')">Tampilkan Solusi Guru</button></div>
+    <pre id="sol-{{ ex.id }}" style="display:none"><code>{{ ex.solution }}</code></pre>
+    <div id="fb-{{ ex.id }}" class="muted" style="margin-top:8px;"></div>
+  </details>
+  {% endfor %}
+  {% endif %}
+</section>
+{% endblock %}
+{% block extra_scripts %}
+<script>
+async function submitPractice(weekId, exerciseId){const code=document.getElementById('code-'+exerciseId).value; const r=await fetch('/api/assessment/practice',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({week_id:weekId,exercise_id:exerciseId,code})}); const j=await r.json(); document.getElementById('fb-'+exerciseId).textContent=(j.ok?`Status: ${j.status} · Skor: ${j.score} · ${j.feedback}`:(j.error||'Gagal')); }
+function toggleSol(id){const el=document.getElementById('sol-'+id); el.style.display=el.style.display==='none'?'block':'none';}
+</script>
+{% endblock %}

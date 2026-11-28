@@ -1,0 +1,15 @@
+__pycache__/
+*.pyc
+runtime/site-packages/
+runtime/php.zip
+data/sql_playground/*.db
+data/exports/
+data/uploads/
+data/php_server.json
+data/webdevlab.db
+data/secret.key
+data/server.log
+data/webdevlab.pid
+backups/*.zip
+projects/*
+!projects/.gitkeep

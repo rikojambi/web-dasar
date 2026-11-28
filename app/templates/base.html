@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="id" data-theme="{{ theme }}" data-font-scale="{{ font_scale }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Laboratorium pembelajaran pemrograman web offline untuk kelas XI/XII PPLG.">
+  <title>{% block title %}{{ app_name }}{% endblock %} — {{ app_name }}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/main.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='vendor/highlight-atom-one-dark.min.css') }}">
+  <script src="{{ url_for('static', filename='vendor/lucide.min.js') }}" defer></script>
+  <script src="{{ url_for('static', filename='js/app.js') }}" defer></script>
+  {% block extra_head %}{% endblock %}
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar" aria-label="Navigasi utama">
+      <div class="brand">
+        <span class="brand-mark"><i data-lucide="monitor-code"></i></span>
+        <span class="brand-text">
+          <strong>WEBDEV</strong>
+          <small>CLASSROOM LAB</small>
+        </span>
+      </div>
+
+      <nav class="nav-container">
+        {% for group in nav_groups %}
+          <div class="nav-group">
+            <p class="nav-group-label">{{ group["label"] }}</p>
+            {% for item in group["items"] %}
+              {% set is_active = request.path == item.url %}
+              <a class="nav-link{{ ' active' if is_active else '' }}" href="{{ item.url }}"{% if is_active %} aria-current="page"{% endif %}>
+                <i data-lucide="{{ item.icon }}"></i>
+                <span>{{ item.label }}</span>
+              </a>
+            {% endfor %}
+          </div>
+        {% endfor %}
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="offline-badge"><span class="status-dot"></span> Mode Offline Aktif</div>
+        <small>Versi {{ app_version }} · Data lokal</small>
+      </div>
+    </aside>
+
+    <div class="main-area">
+      <header class="topbar">
+        <button class="icon-button menu-toggle" type="button" id="menu-toggle" aria-label="Buka menu navigasi">
+          <i data-lucide="menu"></i>
+        </button>
+        <div class="topbar-title">
+          <span class="eyebrow">Laboratorium Pembelajaran Web</span>
+          <strong>{% block page_title %}Dashboard{% endblock %}</strong>
+        </div>
+        <div class="topbar-actions">
+          <span class="mode-badge">
+            <i data-lucide="{{ 'presentation' if app_mode == 'teacher' else 'graduation-cap' }}"></i>
+            {{ 'Mode Guru' if app_mode == 'teacher' else 'Mode Siswa' }}
+          </span>
+          <a class="icon-button" href="{{ url_for('settings.index') }}" title="Ukuran teks: {{ font_scale }}%" aria-label="Pengaturan tampilan">
+            <i data-lucide="type"></i>
+          </a>
+          <form class="inline-form" method="post" action="{{ url_for('settings.display') }}">
+            <input type="hidden" name="theme" value="{{ 'dark' if theme == 'light' else 'light' }}">
+            <input type="hidden" name="next" value="{{ request.full_path if request.query_string else request.path }}">
+            <button class="icon-button" type="submit" title="Ganti tema" aria-label="Ganti tema">
+              <i data-lucide="{{ 'moon' if theme == 'light' else 'sun' }}"></i>
+            </button>
+          </form>
+        </div>
+      </header>
+
+      {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+          <div class="flash-stack" role="status">
+            {% for category, message in messages %}
+              <div class="flash flash-{{ category }}">
+                <i data-lucide="{{ 'circle-check' if category == 'success' else 'circle-alert' }}"></i>
+                <span>{{ message }}</span>
+              </div>
+            {% endfor %}
+          </div>
+        {% endif %}
+      {% endwith %}
+
+      <main class="content">
+        {% block content %}{% endblock %}
+      </main>
+
+      <footer class="app-footer">
+        <span>{{ app_name }} · Berjalan lokal di 127.0.0.1</span>
+        <span>Tanpa akun cloud · Tanpa pengiriman data siswa</span>
+      </footer>
+    </div>
+  </div>
+
+  <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+  <noscript>
+    <div class="noscript-warning">JavaScript diperlukan untuk ikon dan fitur interaktif. Seluruh halaman tetap dapat dibaca.</div>
+  </noscript>
+  {% block extra_scripts %}{% endblock %}
+</body>
+</html>

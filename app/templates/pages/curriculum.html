@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block title %}Kurikulum{% endblock %}
+{% block page_title %}Kurikulum 40 Minggu{% endblock %}
+{% block content %}
+<section class="panel">
+  <div class="panel-header">
+    <div>
+      <span class="eyebrow">Peta Pembelajaran</span>
+      <h2>Kurikulum 2 Semester · 40 Minggu · 320 JP</h2>
+    </div>
+    <div class="inline-form">
+      <a class="button {{ 'button-primary' if semester==1 else 'button-secondary' }}" href="/kurikulum?semester=1">Semester 1</a>
+      <a class="button {{ 'button-primary' if semester==2 else 'button-secondary' }}" href="/kurikulum?semester=2">Semester 2</a>
+    </div>
+  </div>
+  <form method="get" action="/kurikulum" class="inline-form full-width" style="margin-bottom:16px;">
+    <input type="hidden" name="semester" value="{{ semester }}">
+    <input type="text" name="q" value="{{ query }}" placeholder="Cari materi, tujuan, atau kata kunci..." style="flex:1;min-width:220px;">
+    <button class="button button-primary" type="submit"><i data-lucide="search"></i> Cari</button>
+  </form>
+  {% if query %}
+  <p class="muted">Hasil pencarian "{{ query }}": {{ search_results|length }} minggu ditemukan.</p>
+  <div class="week-grid compact" style="margin-bottom:20px;">
+    {% for w in search_results %}
+    <a class="week-cell" href="/materi/{{ w.id }}"><span class="week-number">S{{w.semester}}-M{{w.week_number}}</span><span class="week-focus">{{ w.title }}</span></a>
+    {% endfor %}
+  </div>
+  {% endif %}
+  {% for mod in modules %}
+  <div class="panel" style="margin:14px 0;background:var(--surface-soft);">
+    <div class="panel-header"><div><span class="eyebrow">Modul {{ mod.number }} · Minggu {{ mod.week_start }}-{{ mod.week_end }}</span><h3>{{ mod.title }}</h3><p class="muted">{{ mod.description }}</p></div></div>
+    <div class="week-grid compact">
+      {% for w in weeks if w.module_id == mod.id %}
+      <a class="week-cell status-{{ progress_map.get(w.id,'not_taught') }}" href="/materi/{{ w.id }}">
+        <span class="week-number">Minggu {{ w.week_number }}</span>
+        <span class="week-focus">{{ w.title }}</span>
+        <span class="week-status">{{ status_labels.get(progress_map.get(w.id,'not_taught'), 'Belum diajarkan') }}</span>
+      </a>
+      {% endfor %}
+    </div>
+  </div>
+  {% endfor %}
+</section>
+{% endblock %}
